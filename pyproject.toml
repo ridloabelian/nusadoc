@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nusadoc"
+version = "1.0.0"
+description = "Indonesian Frontier Scanned Document OCR & Structured Extractor (Qwen3-VL-4B QLoRA + NusaDoc-Bench)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
+]
+dependencies = [
+    "pillow>=10.0",
+    "numpy>=1.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

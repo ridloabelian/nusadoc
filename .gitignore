@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+artifacts/
+out_*/
+*.tar.gz
+.env
+scripts/colab_exec_wait.py
+logs/*.log
