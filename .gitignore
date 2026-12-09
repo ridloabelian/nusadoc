@@ -7,6 +7,7 @@ __pycache__/
 dist/
 build/
 artifacts/
+artifacts_v2/
 out_*/
 *.tar.gz
 .env

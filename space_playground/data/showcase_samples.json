@@ -11,7 +11,7 @@
       "doc_type": "faktur_pajak_ppn",
       "issuer_name": "CV Mulia Bahan Bangunan",
       "issuer_tax_or_reg_id": "99.269.462.0-028.000",
-      "doc_number": "010.TCL-212.0001000",
+      "doc_number": "040.025-25.00520011",
       "doc_date": "04 Desember 2025",
       "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
@@ -32,13 +32,13 @@
       "tax_or_deduction_idr": 1721500,
       "total_idr": 17371500,
       "currency": "IDR",
-      "summary_markdown": "**CV Mulia Bahan Bangunan** (`010.TCL-212.0001000`) · 04 Desember 2025 · 2 item · Total: **Rp 17.371.500**"
+      "summary_markdown": "**CV Mulia Bahan Bangunan** (`040.025-25.00520011`) · 04 Desember 2025 · 2 item · Total: **Rp 17.371.500**"
     },
     "base_output": {
       "doc_type": "faktur_pajak_ppn",
       "issuer_name": "CV Mulia Bahan Bangunan",
       "issuer_tax_or_reg_id": "99.269.462.0-028.000",
-      "doc_number": "010-TCL-212.000.1000",
+      "doc_number": "040.025-25.00520011",
       "doc_date": "04 Desember 2025",
       "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
@@ -59,21 +59,21 @@
       "tax_or_deduction_idr": 1721500,
       "total_idr": 17371500,
       "currency": "IDR",
-      "summary_markdown": "CV Mulia Bahan Bangunan, 010-TCL-212.000.1000, 04 Desember 2025, Total IDR 17.371.500"
+      "summary_markdown": "CV Mulia Bahan Bangunan, 040.025-25.00520011, 04 Desember 2025, Total Rp 17.371.500"
     },
     "base_scores": {
       "json_valid": 1.0,
-      "doc_number_ok": 0.0,
+      "doc_number_ok": 1.0,
       "total_ok": 1.0,
       "line_items_ok": 1.0,
-      "field_acc": 0.8888888888888888,
-      "exact_record_ok": 0.0
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
     },
     "finetuned_output": {
       "doc_type": "faktur_pajak_ppn",
       "issuer_name": "CV Mulia Bahan Bangunan",
       "issuer_tax_or_reg_id": "99.269.462.0-028.000",
-      "doc_number": "010.TCL-212.000.1000",
+      "doc_number": "040.025-25.00520011",
       "doc_date": "04 Desember 2025",
       "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
@@ -94,90 +94,102 @@
       "tax_or_deduction_idr": 1721500,
       "total_idr": 17371500,
       "currency": "IDR",
-      "summary_markdown": "**CV Mulia Bahan Bangunan** (`010.TCL-212.000.1000`) · 04 Desember 2025 · 2 item · Total: **Rp 17.371.500**"
+      "summary_markdown": "**CV Mulia Bahan Bangunan** (`040.025-25.00520011`) · 04 Desember 2025 · 2 item · Total: **Rp 17.371.500**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
-      "doc_number_ok": 0.0,
+      "doc_number_ok": 1.0,
       "total_ok": 1.0,
       "line_items_ok": 1.0,
-      "field_acc": 0.8888888888888888,
-      "exact_record_ok": 0.0
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
     }
   },
   {
-    "id": "test_clean_tables_idr__invoice_b2b_kwitansi__0040",
+    "id": "test_clean_tables_idr__struk_pos_umkm__0024",
     "split": "test_clean_tables_idr",
-    "doc_type": "invoice_b2b_kwitansi",
-    "image_filename": "test_clean_tables_idr__invoice_b2b_kwitansi__0040.jpg",
+    "doc_type": "struk_pos_umkm",
+    "image_filename": "test_clean_tables_idr__struk_pos_umkm__0024.jpg",
     "effects": [
       "clean"
     ],
     "ground_truth": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.266.283.4-021.000",
-      "doc_number": "INV/TCL/2025/0140",
-      "doc_date": "19 Januari 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "Waroeng Bakmi Klasik",
+      "issuer_tax_or_reg_id": "REG-03-77717",
+      "doc_number": "POS/03/0625/5024",
+      "doc_date": "25 Juni 2025",
+      "recipient_name": "Unit Layanan Keuangan",
       "line_items": [
         {
-          "description": "Modul Pembaca Kartu Pintar USB",
+          "description": "Buku Tulis 58 Lembar",
           "qty": 4,
-          "unit_price_idr": 650000,
-          "amount_idr": 2600000
+          "unit_price_idr": 8000,
+          "amount_idr": 32000
         },
         {
-          "description": "Printer Label Barcode Industri",
-          "qty": 5,
-          "unit_price_idr": 2950000,
-          "amount_idr": 14750000
+          "description": "Tisu Wajah 250s",
+          "qty": 4,
+          "unit_price_idr": 14000,
+          "amount_idr": 56000
         },
         {
-          "description": "Paket Audit Keamanan Infrastruktur",
-          "qty": 1,
-          "unit_price_idr": 6800000,
-          "amount_idr": 6800000
+          "description": "Matcha Latte Cup",
+          "qty": 3,
+          "unit_price_idr": 26000,
+          "amount_idr": 78000
+        },
+        {
+          "description": "Croissant Mentega",
+          "qty": 4,
+          "unit_price_idr": 24000,
+          "amount_idr": 96000
         }
       ],
-      "subtotal_idr": 24150000,
-      "tax_or_deduction_idr": 2656500,
-      "total_idr": 26806500,
+      "subtotal_idr": 262000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 262000,
       "currency": "IDR",
-      "summary_markdown": "**PT Mega Artha Indosistem** (`INV/TCL/2025/0140`) · 19 Januari 2025 · 3 item · Total: **Rp 26.806.500**"
+      "summary_markdown": "**Waroeng Bakmi Klasik** (`POS/03/0625/5024`) · 25 Juni 2025 · 4 item · Total: **Rp 262.000**"
     },
     "base_output": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.266.283.4-021.000",
-      "doc_number": "INV/TCL/2025/0140",
-      "doc_date": "19 Januari 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "WAROENG BAKMI KLASIK",
+      "issuer_tax_or_reg_id": "REG-03-77717",
+      "doc_number": "POS/03/0625/5024",
+      "doc_date": "25 Juni 2025",
+      "recipient_name": "Unit Layanan Keuangan",
       "line_items": [
         {
-          "description": "Modul Pembaca Kartu Pintar USB",
+          "description": "Buku Tulis 58 Lembar",
           "qty": 4,
-          "unit_price_idr": 650000,
-          "amount_idr": 2600000
+          "unit_price_idr": 8000,
+          "amount_idr": 32000
         },
         {
-          "description": "Printer Label Barcode Industri",
-          "qty": 5,
-          "unit_price_idr": 2950000,
-          "amount_idr": 14750000
+          "description": "Tisu Wajah 250s",
+          "qty": 4,
+          "unit_price_idr": 14000,
+          "amount_idr": 56000
         },
         {
-          "description": "Paket Audit Keamanan Infrastruktur",
-          "qty": 1,
-          "unit_price_idr": 6800000,
-          "amount_idr": 6800000
+          "description": "Matcha Latte Cup",
+          "qty": 3,
+          "unit_price_idr": 26000,
+          "amount_idr": 78000
+        },
+        {
+          "description": "Croissant Mentega",
+          "qty": 4,
+          "unit_price_idr": 24000,
+          "amount_idr": 96000
         }
       ],
-      "subtotal_idr": 24150000,
-      "tax_or_deduction_idr": 2656500,
-      "total_idr": 26806500,
+      "subtotal_idr": 262000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 262000,
       "currency": "IDR",
-      "summary_markdown": "PT Mega Artha Indosistem, INV/TCL/2025/0140, 19 Januari 2025, total Rp 26.806.500,-"
+      "summary_markdown": "WAROENG BAKMI KLASIK (REG-03-77717) - POS/03/0625/5024, 25 Juni 2025, Total Rp 262.000"
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -188,37 +200,43 @@
       "exact_record_ok": 1.0
     },
     "finetuned_output": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.266.283.4-021.000",
-      "doc_number": "INV/TCL/2025/0140",
-      "doc_date": "19 Januari 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "Waroeng Bakmi Klasik",
+      "issuer_tax_or_reg_id": "REG-03-77717",
+      "doc_number": "POS/03/0625/5024",
+      "doc_date": "25 Juni 2025",
+      "recipient_name": "Unit Layanan Keuangan",
       "line_items": [
         {
-          "description": "Modul Pembaca Kartu Pintar USB",
+          "description": "Buku Tulis 58 Lembar",
           "qty": 4,
-          "unit_price_idr": 650000,
-          "amount_idr": 2600000
+          "unit_price_idr": 8000,
+          "amount_idr": 32000
         },
         {
-          "description": "Printer Label Barcode Industri",
-          "qty": 5,
-          "unit_price_idr": 2950000,
-          "amount_idr": 14750000
+          "description": "Tisu Wajah 250s",
+          "qty": 4,
+          "unit_price_idr": 14000,
+          "amount_idr": 56000
         },
         {
-          "description": "Paket Audit Keamanan Infrastruktur",
-          "qty": 1,
-          "unit_price_idr": 6800000,
-          "amount_idr": 6800000
+          "description": "Matcha Latte Cup",
+          "qty": 3,
+          "unit_price_idr": 26000,
+          "amount_idr": 78000
+        },
+        {
+          "description": "Croissant Mentega",
+          "qty": 4,
+          "unit_price_idr": 24000,
+          "amount_idr": 96000
         }
       ],
-      "subtotal_idr": 24150000,
-      "tax_or_deduction_idr": 2656500,
-      "total_idr": 26806500,
+      "subtotal_idr": 262000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 262000,
       "currency": "IDR",
-      "summary_markdown": "**PT Mega Artha Indosistem** (`INV/TCL/2025/0140`) · 19 Januari 2025 · 3 item · Total: **Rp 26.806.500**"
+      "summary_markdown": "**Waroeeng Bakmi Klasik** (`POS/03/0625/5024`) · 25 Juni 2025 · 4 item · Total: **Rp 262.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -230,26 +248,26 @@
     }
   },
   {
-    "id": "test_clean_tables_idr__slip_gaji_pph21__0080",
+    "id": "test_clean_tables_idr__slip_gaji_pph21__0036",
     "split": "test_clean_tables_idr",
     "doc_type": "slip_gaji_pph21",
-    "image_filename": "test_clean_tables_idr__slip_gaji_pph21__0080.jpg",
+    "image_filename": "test_clean_tables_idr__slip_gaji_pph21__0036.jpg",
     "effects": [
       "clean"
     ],
     "ground_truth": {
       "doc_type": "slip_gaji_pph21",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.223.886.8-023.000",
-      "doc_number": "SLP/TCL/2025/10/0180",
-      "doc_date": "27 Oktober 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "issuer_name": "CV Mulia Bahan Bangunan",
+      "issuer_tax_or_reg_id": "99.293.533.0-022.000",
+      "doc_number": "SLP/PAY/2025/11/5036",
+      "doc_date": "14 November 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
         {
           "description": "Gaji Pokok Bulanan",
           "qty": 1,
-          "unit_price_idr": 12000000,
-          "amount_idr": 12000000
+          "unit_price_idr": 9500000,
+          "amount_idr": 9500000
         },
         {
           "description": "Tunjangan Jabatan",
@@ -260,8 +278,8 @@
         {
           "description": "Tunjangan Konsumsi & Harian",
           "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
         },
         {
           "description": "Tunjangan Transportasi",
@@ -270,25 +288,25 @@
           "amount_idr": 500000
         }
       ],
-      "subtotal_idr": 15600000,
-      "tax_or_deduction_idr": 780000,
-      "total_idr": 14820000,
+      "subtotal_idr": 13400000,
+      "tax_or_deduction_idr": 670000,
+      "total_idr": 12730000,
       "currency": "IDR",
-      "summary_markdown": "**PT Mega Artha Indosistem** (`SLP/TCL/2025/10/0180`) · 27 Oktober 2025 · 4 item · Total: **Rp 14.820.000**"
+      "summary_markdown": "**CV Mulia Bahan Bangunan** (`SLP/PAY/2025/11/5036`) · 14 November 2025 · 4 item · Total: **Rp 12.730.000**"
     },
     "base_output": {
       "doc_type": "slip_gaji_pph21",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.223.886.8-023.000",
-      "doc_number": "SLP/TCL/2025/10/0180",
-      "doc_date": "27 Oktober 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "issuer_name": "CV Mulia Bahan Bangunan",
+      "issuer_tax_or_reg_id": "99.293.533.0-022.000",
+      "doc_number": "SLP/PAY/2025/11/5036",
+      "doc_date": "14 November 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
         {
           "description": "Gaji Pokok Bulanan",
           "qty": 1,
-          "unit_price_idr": 12000000,
-          "amount_idr": 12000000
+          "unit_price_idr": 9500000,
+          "amount_idr": 9500000
         },
         {
           "description": "Tunjangan Jabatan",
@@ -299,8 +317,8 @@
         {
           "description": "Tunjangan Konsumsi & Harian",
           "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
         },
         {
           "description": "Tunjangan Transportasi",
@@ -309,33 +327,33 @@
           "amount_idr": 500000
         }
       ],
-      "subtotal_idr": 15600000,
-      "tax_or_deduction_idr": -780000,
-      "total_idr": 14820000,
+      "subtotal_idr": 13400000,
+      "tax_or_deduction_idr": 670000,
+      "total_idr": 12730000,
       "currency": "IDR",
-      "summary_markdown": "PT Mega Artha Indosistem, Nomor: SLP/TCL/2025/10/0180, Tanggal: 27 Oktober 2025, Total: Rp 14.820.000"
+      "summary_markdown": "CV Mulia Bahan Bangunan, No. SLP/PAY/2025/11/5036, 14 November 2025, Total Rp12.730.000"
     },
     "base_scores": {
       "json_valid": 1.0,
       "doc_number_ok": 1.0,
       "total_ok": 1.0,
       "line_items_ok": 1.0,
-      "field_acc": 0.8888888888888888,
-      "exact_record_ok": 0.0
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
     },
     "finetuned_output": {
       "doc_type": "slip_gaji_pph21",
-      "issuer_name": "PT Mega Artha Indosistem",
-      "issuer_tax_or_reg_id": "99.223.886.8-023.000",
-      "doc_number": "SLP/TCL/2025/10/0180",
-      "doc_date": "27 Oktober 2025",
-      "recipient_name": "Sdr. Hendra Wijaya",
+      "issuer_name": "CV Mulia Bahan Bangunan",
+      "issuer_tax_or_reg_id": "99.293.533.0-022.000",
+      "doc_number": "SLP/PAY/2025/11/5036",
+      "doc_date": "14 November 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
       "line_items": [
         {
           "description": "Gaji Pokok Bulanan",
           "qty": 1,
-          "unit_price_idr": 12000000,
-          "amount_idr": 12000000
+          "unit_price_idr": 9500000,
+          "amount_idr": 9500000
         },
         {
           "description": "Tunjangan Jabatan",
@@ -346,8 +364,8 @@
         {
           "description": "Tunjangan Konsumsi & Harian",
           "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
         },
         {
           "description": "Tunjangan Transportasi",
@@ -356,11 +374,11 @@
           "amount_idr": 500000
         }
       ],
-      "subtotal_idr": 15600000,
-      "tax_or_deduction_idr": 780000,
-      "total_idr": 14820000,
+      "subtotal_idr": 13400000,
+      "tax_or_deduction_idr": 670000,
+      "total_idr": 12730000,
       "currency": "IDR",
-      "summary_markdown": "**PT Mega Artha Indosistem** (`SLP/TCL/2025/10/0180`) · 27 Oktober 2025 · 4 item · Total: **Rp 14.820.000**"
+      "summary_markdown": "**CV Mulia Bahan Bangunan** (`SLP/PAY/2025/11/5036`) · 14 November 2025 · 4 item · Total: **Rp 12.730.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -369,6 +387,342 @@
       "line_items_ok": 1.0,
       "field_acc": 1.0,
       "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_clean_tables_idr__surat_resmi_sk_disposisi__0060",
+    "split": "test_clean_tables_idr",
+    "doc_type": "surat_resmi_sk_disposisi",
+    "image_filename": "test_clean_tables_idr__surat_resmi_sk_disposisi__0060.jpg",
+    "effects": [
+      "clean"
+    ],
+    "ground_truth": {
+      "doc_type": "surat_resmi_sk_disposisi",
+      "issuer_name": "Kantor Arsip Wilayah Timur",
+      "issuer_tax_or_reg_id": "REG-03-54629",
+      "doc_number": "820/SK-5060/VIII/2025",
+      "doc_date": "28 Agustus 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Anggaran Modul Pembaca Kartu Pintar USB",
+          "qty": 3,
+          "unit_price_idr": 650000,
+          "amount_idr": 1950000
+        },
+        {
+          "description": "Anggaran Printer Label Barcode Industri",
+          "qty": 1,
+          "unit_price_idr": 2950000,
+          "amount_idr": 2950000
+        }
+      ],
+      "subtotal_idr": 4900000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 4900000,
+      "currency": "IDR",
+      "summary_markdown": "**Kantor Arsip Wilayah Timur** (`820/SK-5060/VIII/2025`) · 28 Agustus 2025 · 2 item · Total: **Rp 4.900.000**"
+    },
+    "base_output": {
+      "doc_type": "surat_resmi_sk_disposisi",
+      "issuer_name": "Kantor Arsip Wilayah Timur",
+      "issuer_tax_or_reg_id": "REG-03-54629",
+      "doc_number": "820/SK-5060/VIII/2025",
+      "doc_date": "28 Agustus 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Anggaran Modul Pembaca Kartu Pintar USB",
+          "qty": 3,
+          "unit_price_idr": 650000,
+          "amount_idr": 1950000
+        },
+        {
+          "description": "Anggaran Printer Label Barcode Industri",
+          "qty": 1,
+          "unit_price_idr": 2950000,
+          "amount_idr": 2950000
+        }
+      ],
+      "subtotal_idr": 4900000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 4900000,
+      "currency": "IDR",
+      "summary_markdown": "Kantor Arsip Wilayah Timur, 820/SK-5060/VIII/2025, 28 Agustus 2025, Total Rp 4.900.000,-"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    },
+    "finetuned_output": {
+      "doc_type": "surat_resmi_sk_disposisi",
+      "issuer_name": "Kantor Arsip Wilayah Timur",
+      "issuer_tax_or_reg_id": "REG-03-54629",
+      "doc_number": "820/SK-5060/VIII/2025",
+      "doc_date": "28 Agustus 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Anggaran Modul Pembaca Kartu Pintar USB",
+          "qty": 3,
+          "unit_price_idr": 650000,
+          "amount_idr": 1950000
+        },
+        {
+          "description": "Anggaran Printer Label Barcode Industri",
+          "qty": 1,
+          "unit_price_idr": 2950000,
+          "amount_idr": 2950000
+        }
+      ],
+      "subtotal_idr": 4900000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 4900000,
+      "currency": "IDR",
+      "summary_markdown": "**Kantor Arsip Wilayah Timur** (`820/SK-5060/VIII/2025`) · 28 Agustus 2025 · 2 item · Total: **Rp 4.900.000**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_clean_tables_idr__rekening_koran_mutasi__0072",
+    "split": "test_clean_tables_idr",
+    "doc_type": "rekening_koran_mutasi",
+    "image_filename": "test_clean_tables_idr__rekening_koran_mutasi__0072.jpg",
+    "effects": [
+      "clean"
+    ],
+    "ground_truth": {
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "Bank Bahari Nusantara Cab. Denpasar",
+      "issuer_tax_or_reg_id": "99.298.183.0-028.000",
+      "doc_number": "MUT/2025/01/40072",
+      "doc_date": "14 Januari 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
+      "line_items": [
+        {
+          "description": "Transfer Masuk BI-FAST Pembayaran B2B",
+          "qty": 2,
+          "unit_price_idr": 3150000,
+          "amount_idr": 6300000
+        },
+        {
+          "description": "Setoran Kliring Tagihan Kontrak",
+          "qty": 2,
+          "unit_price_idr": 2600000,
+          "amount_idr": 5200000
+        },
+        {
+          "description": "Penerimaan Dana Settlement Merchant",
+          "qty": 1,
+          "unit_price_idr": 4400000,
+          "amount_idr": 4400000
+        }
+      ],
+      "subtotal_idr": 15900000,
+      "tax_or_deduction_idr": 35000,
+      "total_idr": 15865000,
+      "currency": "IDR",
+      "summary_markdown": "**Bank Bahari Nusantara Cab. Denpasar** (`MUT/2025/01/40072`) · 14 Januari 2025 · 3 item · Total: **Rp 15.865.000**"
+    },
+    "base_output": {
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "Bank Bahari Nusantara Cab. Denpasar",
+      "issuer_tax_or_reg_id": "99.298.183.0-028.000",
+      "doc_number": "MUT/2025/01/40072",
+      "doc_date": "14 Januari 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
+      "line_items": [
+        {
+          "description": "Transfer Masuk BI-FAST Pembayaran B2B",
+          "qty": 2,
+          "unit_price_idr": 3150000,
+          "amount_idr": 6300000
+        },
+        {
+          "description": "Setoran Kliring Tagihan Kontrak",
+          "qty": 2,
+          "unit_price_idr": 2600000,
+          "amount_idr": 5200000
+        },
+        {
+          "description": "Penerimaan Dana Settlement Merchant",
+          "qty": 1,
+          "unit_price_idr": 4400000,
+          "amount_idr": 4400000
+        }
+      ],
+      "subtotal_idr": 15900000,
+      "tax_or_deduction_idr": 35000,
+      "total_idr": 15865000,
+      "currency": "IDR",
+      "summary_markdown": "Bank Bahari Nusantara Cab. Denpasar, MUT/2025/01/40072, 14 Januari 2025, Total IDR 15.865.000"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    },
+    "finetuned_output": {
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "Bank Bahari Nusantara Cab. Denpasar",
+      "issuer_tax_or_reg_id": "99.298.183.0-028.000",
+      "doc_number": "MUT/2025/01/40072",
+      "doc_date": "14 Januari 2025",
+      "recipient_name": "PT Global Konsumen Abadi",
+      "line_items": [
+        {
+          "description": "Transfer Masuk BI-FAST Pembayaran B2B",
+          "qty": 2,
+          "unit_price_idr": 3150000,
+          "amount_idr": 6300000
+        },
+        {
+          "description": "Setoran Kliring Tagihan Kontrak",
+          "qty": 2,
+          "unit_price_idr": 2600000,
+          "amount_idr": 5200000
+        },
+        {
+          "description": "Penerimaan Dana Settlement Merchant",
+          "qty": 1,
+          "unit_price_idr": 4400000,
+          "amount_idr": 4400000
+        }
+      ],
+      "subtotal_idr": 15900000,
+      "tax_or_deduction_idr": 35000,
+      "total_idr": 15865000,
+      "currency": "IDR",
+      "summary_markdown": "**Bank Bahari Nusantara Cab. Denpasar** (`MUT/2025/01/40072`) · 14 Januari 2025 · 3 item · Total: **Rp 15.865.000**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_clean_tables_idr__formulir_layanan_bpjs_publik__0096",
+    "split": "test_clean_tables_idr",
+    "doc_type": "formulir_layanan_bpjs_publik",
+    "image_filename": "test_clean_tables_idr__formulir_layanan_bpjs_publik__0096.jpg",
+    "effects": [
+      "clean"
+    ],
+    "ground_truth": {
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "UPT Jaminan Publik Pelabuhan",
+      "issuer_tax_or_reg_id": "REG-03-20353",
+      "doc_number": "FMP/BPJ/2025/10/0196",
+      "doc_date": "08 Oktober 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Layanan Pemeriksaan Kesehatan Ibu & Anak",
+          "qty": 3,
+          "unit_price_idr": 195000,
+          "amount_idr": 585000
+        },
+        {
+          "description": "Biaya Legalisasi Surat Keterangan Sehat",
+          "qty": 2,
+          "unit_price_idr": 40000,
+          "amount_idr": 80000
+        }
+      ],
+      "subtotal_idr": 665000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 665000,
+      "currency": "IDR",
+      "summary_markdown": "**UPT Jaminan Publik Pelabuhan** (`FMP/BPJ/2025/10/0196`) · 08 Oktober 2025 · 2 item · Total: **Rp 665.000**"
+    },
+    "base_output": {
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "UPT Jaminan Publik Pelabuhan",
+      "issuer_tax_or_reg_id": "REG-03-20353",
+      "doc_number": "FMP/BPJ2025/10/0196",
+      "doc_date": "08 Oktober 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Layanan Pemeriksaan Kesehatan Ibu & Anak",
+          "qty": 3,
+          "unit_price_idr": 195000,
+          "amount_idr": 585000
+        },
+        {
+          "description": "Biaya Legalisasi Surat Keterangan Sehat",
+          "qty": 2,
+          "unit_price_idr": 40000,
+          "amount_idr": 80000
+        }
+      ],
+      "subtotal_idr": 665000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 665000,
+      "currency": "IDR",
+      "summary_markdown": "UPT Jaminan Publik Pelabuhan, FMP/BPJ2025/10/0196, 08 Oktober 2025, Total Rp 665.000"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 0.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 0.8888888888888888,
+      "exact_record_ok": 0.0
+    },
+    "finetuned_output": {
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "UPT Jaminan Publik Pelabuhan",
+      "issuer_tax_or_reg_id": "REG-03-20353",
+      "doc_number": "FMP/BP/J2025/10/0196",
+      "doc_date": "08 Oktober 2025",
+      "recipient_name": "Sdr. Hendra Wijaya",
+      "line_items": [
+        {
+          "description": "Layanan Pemeriksaan Kesehatan Ibu & Anak",
+          "qty": 3,
+          "unit_price_idr": 195000,
+          "amount_idr": 585000
+        },
+        {
+          "description": "Biaya Legalisasi Surat Keterangan Sehat",
+          "qty": 2,
+          "unit_price_idr": 40000,
+          "amount_idr": 80000
+        }
+      ],
+      "subtotal_idr": 665000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 665000,
+      "currency": "IDR",
+      "summary_markdown": "**UPT Jaminan Publik Pelabuhan** (`FMP/BP/J2025/10/0196`) · 08 Oktober 2025 · 2 item · Total: **Rp 665.000**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 0.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 0.8888888888888888,
+      "exact_record_ok": 0.0
     }
   },
   {
@@ -381,61 +735,74 @@
       "sensor_noise",
       "lighting_tint",
       "fold_crease",
-      "skew"
+      "skew",
+      "blur"
     ],
     "ground_truth": {
       "doc_type": "faktur_pajak_ppn",
-      "issuer_name": "CV Panca Jasa Teknik",
-      "issuer_tax_or_reg_id": "99.381.823.0-038.000",
-      "doc_number": "010.TDG-302.0001000",
-      "doc_date": "10 Februari 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.374.205.0-036.000",
+      "doc_number": "030.032-25.00720002",
+      "doc_date": "27 Oktober 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
       "line_items": [
-        {
-          "description": "Inverter Hibrida Tiga Fasa",
-          "qty": 1,
-          "unit_price_idr": 9200000,
-          "amount_idr": 9200000
-        },
         {
           "description": "Jasa Inspeksi Mekanik Berkala",
           "qty": 1,
           "unit_price_idr": 1750000,
           "amount_idr": 1750000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 4,
+          "unit_price_idr": 850000,
+          "amount_idr": 3400000
+        },
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 1,
+          "unit_price_idr": 2400000,
+          "amount_idr": 2400000
         }
       ],
-      "subtotal_idr": 10950000,
-      "tax_or_deduction_idr": 1204500,
-      "total_idr": 12154500,
+      "subtotal_idr": 7550000,
+      "tax_or_deduction_idr": 830500,
+      "total_idr": 8380500,
       "currency": "IDR",
-      "summary_markdown": "**CV Panca Jasa Teknik** (`010.TDG-302.0001000`) · 10 Februari 2025 · 2 item · Total: **Rp 12.154.500**"
+      "summary_markdown": "**PT Semesta Jaringan Global** (`030.032-25.00720002`) · 27 Oktober 2025 · 3 item · Total: **Rp 8.380.500**"
     },
     "base_output": {
       "doc_type": "faktur_pajak_ppn",
-      "issuer_name": "CV Panca Jasa Teknik",
-      "issuer_tax_or_reg_id": "99.381.823.0-038.000",
-      "doc_number": "010.TDG-302.0001000",
-      "doc_date": "10 Februari 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.374.205.0-036.000",
+      "doc_number": "030.032-25.00720002",
+      "doc_date": "27 Oktober 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
       "line_items": [
-        {
-          "description": "Inverter Hibrida Tiga Fasa",
-          "qty": 1,
-          "unit_price_idr": 9200000,
-          "amount_idr": 9200000
-        },
         {
           "description": "Jasa Inspeksi Mekanik Berkala",
           "qty": 1,
           "unit_price_idr": 1750000,
           "amount_idr": 1750000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 4,
+          "unit_price_idr": 850000,
+          "amount_idr": 3400000
+        },
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 1,
+          "unit_price_idr": 2400000,
+          "amount_idr": 2400000
         }
       ],
-      "subtotal_idr": 10950000,
-      "tax_or_deduction_idr": 1204500,
-      "total_idr": 12154500,
+      "subtotal_idr": 7550000,
+      "tax_or_deduction_idr": 830500,
+      "total_idr": 8380500,
       "currency": "IDR",
-      "summary_markdown": "CV Panca Jasa Teknik, 010.TDG-302.0001000, 10 Februari 2025, Total IDR 12.154.500"
+      "summary_markdown": "PT Semesta Jaringan Global, Nomor 030.032-25.00720002, 27 Oktober 2025, Total Rp 8.380.500"
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -447,30 +814,182 @@
     },
     "finetuned_output": {
       "doc_type": "faktur_pajak_ppn",
-      "issuer_name": "CV Panca Jasa Teknik",
-      "issuer_tax_or_reg_id": "99.381.823.0-038.000",
-      "doc_number": "010.TDG-302.0001000",
-      "doc_date": "10 Februari 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.374.205.0-036.000",
+      "doc_number": "030.032-25.00720002",
+      "doc_date": "27 Oktober 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
       "line_items": [
-        {
-          "description": "Inverter Hidroda Tiga Fasa",
-          "qty": 1,
-          "unit_price_idr": 9200000,
-          "amount_idr": 9200000
-        },
         {
           "description": "Jasa Inspeksi Mekanik Berkala",
           "qty": 1,
           "unit_price_idr": 1750000,
           "amount_idr": 1750000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 4,
+          "unit_price_idr": 850000,
+          "amount_idr": 3400000
+        },
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 1,
+          "unit_price_idr": 2400000,
+          "amount_idr": 2400000
         }
       ],
-      "subtotal_idr": 10950000,
-      "tax_or_deduction_idr": 1204500,
-      "total_idr": 12154500,
+      "subtotal_idr": 7550000,
+      "tax_or_deduction_idr": 830500,
+      "total_idr": 8380500,
       "currency": "IDR",
-      "summary_markdown": "**CV Panca Jasa Teknik** (`010.TDG-302.0001000`) · 10 Februari 2025 · 2 item · Total: **Rp 12.154.500**"
+      "summary_markdown": "**PT Semesta Jaringan Global** (`030.032-25.00720002`) · 27 Oktober 2025 · 3 item · Total: **Rp 8.380.500**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_stamp_skew_degraded__invoice_b2b_kwitansi__0012",
+    "split": "test_stamp_skew_degraded",
+    "doc_type": "invoice_b2b_kwitansi",
+    "image_filename": "test_stamp_skew_degraded__invoice_b2b_kwitansi__0012.jpg",
+    "effects": [
+      "stamp",
+      "lighting_tint",
+      "fold_crease",
+      "skew",
+      "blur"
+    ],
+    "ground_truth": {
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.381.823.3-038.000",
+      "doc_number": "INV/BPN/2025/7012",
+      "doc_date": "10 Februari 2025",
+      "recipient_name": "Sekretariat Proyek II",
+      "line_items": [
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 5,
+          "unit_price_idr": 2400000,
+          "amount_idr": 12000000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 5,
+          "unit_price_idr": 850000,
+          "amount_idr": 4250000
+        },
+        {
+          "description": "Jasa Inspeksi Mekanik Berkala",
+          "qty": 2,
+          "unit_price_idr": 1750000,
+          "amount_idr": 3500000
+        },
+        {
+          "description": "Inverter Hibrida Tiga Fasa",
+          "qty": 2,
+          "unit_price_idr": 9200000,
+          "amount_idr": 18400000
+        }
+      ],
+      "subtotal_idr": 38150000,
+      "tax_or_deduction_idr": 4196500,
+      "total_idr": 42346500,
+      "currency": "IDR",
+      "summary_markdown": "**PT Semesta Jaringan Global** (`INV/BPN/2025/7012`) · 10 Februari 2025 · 4 item · Total: **Rp 42.346.500**"
+    },
+    "base_output": {
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.381.823.3-038.000",
+      "doc_number": "INV/BPN/2025/7012",
+      "doc_date": "10 Februari 2025",
+      "recipient_name": "Sekretariat Proyek II",
+      "line_items": [
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 5,
+          "unit_price_idr": 2400000,
+          "amount_idr": 12000000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 5,
+          "unit_price_idr": 850000,
+          "amount_idr": 4250000
+        },
+        {
+          "description": "Jasa Inspeksi Mekanik Berkala",
+          "qty": 2,
+          "unit_price_idr": 1750000,
+          "amount_idr": 3500000
+        },
+        {
+          "description": "Inverter Hidrida Tiga Fasa",
+          "qty": 2,
+          "unit_price_idr": 9200000,
+          "amount_idr": 18400000
+        }
+      ],
+      "subtotal_idr": 38150000,
+      "tax_or_deduction_idr": 4196500,
+      "total_idr": 42346500,
+      "currency": "IDR",
+      "summary_markdown": "PT Semesta Jaringan Global, INV/BPN/2025/7012, 10 Februari 2025, Total IDR 42.346.500"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 0.0,
+      "field_acc": 0.8888888888888888,
+      "exact_record_ok": 0.0
+    },
+    "finetuned_output": {
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "PT Semesta Jaringan Global",
+      "issuer_tax_or_reg_id": "99.381.823.3-038.000",
+      "doc_number": "INV/BPN/2025/7012",
+      "doc_date": "10 Februari 2025",
+      "recipient_name": "Sekretariat Proyek II",
+      "line_items": [
+        {
+          "description": "Panel Surya Industri 450Wp",
+          "qty": 5,
+          "unit_price_idr": 2400000,
+          "amount_idr": 12000000
+        },
+        {
+          "description": "Katup Kontrol Tekanan Baja",
+          "qty": 5,
+          "unit_price_idr": 850000,
+          "amount_idr": 4250000
+        },
+        {
+          "description": "Jasa Inspeksi Mekanik Berkala",
+          "qty": 2,
+          "unit_price_idr": 1750000,
+          "amount_idr": 3500000
+        },
+        {
+          "description": "Inverter Hidroda Tiga Fasa",
+          "qty": 2,
+          "unit_price_idr": 9200000,
+          "amount_idr": 18400000
+        }
+      ],
+      "subtotal_idr": 38150000,
+      "tax_or_deduction_idr": 4196500,
+      "total_idr": 42346500,
+      "currency": "IDR",
+      "summary_markdown": "**PT Semesta Jaringan Global** (`INV/BPN/2025/7012`) · 10 Februari 2025 · 4 item · Total: **Rp 42.346.500**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -482,83 +1001,358 @@
     }
   },
   {
-    "id": "test_stamp_skew_degraded__invoice_b2b_kwitansi__0020",
+    "id": "test_stamp_skew_degraded__slip_gaji_pph21__0036",
     "split": "test_stamp_skew_degraded",
-    "doc_type": "invoice_b2b_kwitansi",
-    "image_filename": "test_stamp_skew_degraded__invoice_b2b_kwitansi__0020.jpg",
+    "doc_type": "slip_gaji_pph21",
+    "image_filename": "test_stamp_skew_degraded__slip_gaji_pph21__0036.jpg",
     "effects": [
       "stamp",
       "sensor_noise",
       "lighting_tint",
       "fold_crease",
+      "skew",
+      "blur"
+    ],
+    "ground_truth": {
+      "doc_type": "slip_gaji_pph21",
+      "issuer_name": "CV Panca Jasa Teknik",
+      "issuer_tax_or_reg_id": "99.321.919.0-036.000",
+      "doc_number": "SLP/FIN/2025/03/7036",
+      "doc_date": "22 Maret 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Gaji Pokok Bulanan",
+          "qty": 1,
+          "unit_price_idr": 8000000,
+          "amount_idr": 8000000
+        },
+        {
+          "description": "Tunjangan Jabatan",
+          "qty": 1,
+          "unit_price_idr": 2500000,
+          "amount_idr": 2500000
+        },
+        {
+          "description": "Tunjangan Konsumsi & Harian",
+          "qty": 1,
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
+        },
+        {
+          "description": "Tunjangan Transportasi",
+          "qty": 1,
+          "unit_price_idr": 650000,
+          "amount_idr": 650000
+        }
+      ],
+      "subtotal_idr": 12050000,
+      "tax_or_deduction_idr": 602500,
+      "total_idr": 11447500,
+      "currency": "IDR",
+      "summary_markdown": "**CV Panca Jasa Teknik** (`SLP/FIN/2025/03/7036`) · 22 Maret 2025 · 4 item · Total: **Rp 11.447.500**"
+    },
+    "base_output": {
+      "doc_type": "slip_gaji_pph21",
+      "issuer_name": "CV Panca Jasa Teknik",
+      "issuer_tax_or_reg_id": "99.321.919.0-036.000",
+      "doc_number": "SLP/FIN/2025/03/7036",
+      "doc_date": "22 Maret 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Gaji Pokok Bulanan",
+          "qty": 1,
+          "unit_price_idr": 8000000,
+          "amount_idr": 8000000
+        },
+        {
+          "description": "Tunjangan Jabatan",
+          "qty": 1,
+          "unit_price_idr": 2500000,
+          "amount_idr": 2500000
+        },
+        {
+          "description": "Tunjangan Konsumsi & Harian",
+          "qty": 1,
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
+        },
+        {
+          "description": "Tunjangan Transportasi",
+          "qty": 1,
+          "unit_price_idr": 650000,
+          "amount_idr": 650000
+        }
+      ],
+      "subtotal_idr": 12050000,
+      "tax_or_deduction_idr": 602500,
+      "total_idr": 11447500,
+      "currency": "IDR",
+      "summary_markdown": "CV Panca Jasa Teknik, Nomor SLP/FIN/2025/03/7036, 22 Maret 2025, untuk Sdri. Dewi Kartika, total gaji Rp11.447.500"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    },
+    "finetuned_output": {
+      "doc_type": "slip_gaji_pph21",
+      "issuer_name": "CV Panca Jasa Teknik",
+      "issuer_tax_or_reg_id": "99.321.919.0-036.000",
+      "doc_number": "SLP/FIN/2025/03/7036",
+      "doc_date": "22 Maret 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Gaji Pokok Bulanan",
+          "qty": 1,
+          "unit_price_idr": 8000000,
+          "amount_idr": 8000000
+        },
+        {
+          "description": "Tunjangan Jabatan",
+          "qty": 1,
+          "unit_price_idr": 2500000,
+          "amount_idr": 2500000
+        },
+        {
+          "description": "Tunjangan Konsumsi & Harian",
+          "qty": 1,
+          "unit_price_idr": 900000,
+          "amount_idr": 900000
+        },
+        {
+          "description": "Tunjangan Transportasi",
+          "qty": 1,
+          "unit_price_idr": 650000,
+          "amount_idr": 650000
+        }
+      ],
+      "subtotal_idr": 12050000,
+      "tax_or_deduction_idr": 602500,
+      "total_idr": 11447500,
+      "currency": "IDR",
+      "summary_markdown": "**CV Panca Jasa Teknik** (`SLP/FIN/2025/03/7036`) · 22 Maret 2025 · 4 item · Total: **Rp 11.447.500**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_stamp_skew_degraded__nota_retribusi_pemda__0048",
+    "split": "test_stamp_skew_degraded",
+    "doc_type": "nota_retribusi_pemda",
+    "image_filename": "test_stamp_skew_degraded__nota_retribusi_pemda__0048.jpg",
+    "effects": [
+      "stamp",
+      "sensor_noise",
+      "lighting_tint",
+      "fold_crease",
+      "skew",
+      "blur"
+    ],
+    "ground_truth": {
+      "doc_type": "nota_retribusi_pemda",
+      "issuer_name": "UPTD Taman Niaga",
+      "issuer_tax_or_reg_id": "REG-04-89902",
+      "doc_number": "SKRD/DINAS/7048/2025",
+      "doc_date": "10 September 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Retribusi Angkutan Barang Daerah",
+          "qty": 2,
+          "unit_price_idr": 225000,
+          "amount_idr": 450000
+        },
+        {
+          "description": "Retribusi Sewa Lapak Harian",
+          "qty": 3,
+          "unit_price_idr": 90000,
+          "amount_idr": 270000
+        },
+        {
+          "description": "Biaya Legalisasi Dokumen",
+          "qty": 2,
+          "unit_price_idr": 50000,
+          "amount_idr": 100000
+        }
+      ],
+      "subtotal_idr": 820000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 845000,
+      "currency": "IDR",
+      "summary_markdown": "**UPTD Taman Niaga** (`SKRD/DINAS/7048/2025`) · 10 September 2025 · 3 item · Total: **Rp 845.000**"
+    },
+    "base_output": {
+      "doc_type": "nota_retribusi_pemda",
+      "issuer_name": "UPTD Taman Niaga",
+      "issuer_tax_or_reg_id": "REG-04-89902",
+      "doc_number": "SKRD/DINAS/7048/2025",
+      "doc_date": "10 September 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Retribusi Angkutan Barang Daerah",
+          "qty": 2,
+          "unit_price_idr": 225000,
+          "amount_idr": 450000
+        },
+        {
+          "description": "Retribusi Sewa Lapak Harian",
+          "qty": 3,
+          "unit_price_idr": 90000,
+          "amount_idr": 270000
+        },
+        {
+          "description": "Biaya Legalisasi Dokumen",
+          "qty": 2,
+          "unit_price_idr": 50000,
+          "amount_idr": 100000
+        }
+      ],
+      "subtotal_idr": 820000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 845000,
+      "currency": "IDR",
+      "summary_markdown": "UPTD Taman Niaga, SKRD/DINAS/7048/2025, 10 September 2025, total Rp 845.000"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    },
+    "finetuned_output": {
+      "doc_type": "nota_retribusi_pemda",
+      "issuer_name": "UPTD Taman Niaga",
+      "issuer_tax_or_reg_id": "REG-04-89902",
+      "doc_number": "SKRD/DINAS/7048/2025",
+      "doc_date": "10 September 2025",
+      "recipient_name": "Sdri. Dewi Kartika",
+      "line_items": [
+        {
+          "description": "Retribusi Angkutan Barang Daerah",
+          "qty": 2,
+          "unit_price_idr": 225000,
+          "amount_idr": 450000
+        },
+        {
+          "description": "Retribusi Sewa Lapak Harian",
+          "qty": 3,
+          "unit_price_idr": 90000,
+          "amount_idr": 270000
+        },
+        {
+          "description": "Biaya Legalisasi Dokumen",
+          "qty": 2,
+          "unit_price_idr": 50000,
+          "amount_idr": 100000
+        }
+      ],
+      "subtotal_idr": 820000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 845000,
+      "currency": "IDR",
+      "summary_markdown": "**UPTD Taman Niaga** (`SKRD/DINAS/7048/2025`) · 10 September 2025 · 3 item · Total: **Rp 845.000**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_stamp_skew_degraded__rekening_koran_mutasi__0072",
+    "split": "test_stamp_skew_degraded",
+    "doc_type": "rekening_koran_mutasi",
+    "image_filename": "test_stamp_skew_degraded__rekening_koran_mutasi__0072.jpg",
+    "effects": [
+      "stamp",
+      "sensor_noise",
+      "lighting_tint",
       "skew",
       "light_blur"
     ],
     "ground_truth": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Inti Logam Nusantara",
-      "issuer_tax_or_reg_id": "99.374.637.2-039.000",
-      "doc_number": "INV/TDG/2025/0120",
-      "doc_date": "14 Maret 2025",
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "PT Bank Inti Makmur Tbk",
+      "issuer_tax_or_reg_id": "99.316.991.0-033.000",
+      "doc_number": "MUT/2025/11/55072",
+      "doc_date": "05 November 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Inverter Hibrida Tiga Fasa",
-          "qty": 5,
-          "unit_price_idr": 9200000,
-          "amount_idr": 46000000
+          "description": "Kredit Jasa Rekening Korporasi",
+          "qty": 2,
+          "unit_price_idr": 460000,
+          "amount_idr": 920000
         },
         {
-          "description": "Jasa Inspeksi Mekanik Berkala",
+          "description": "Transfer Masuk RTGS Mitra Kawasan",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 5900000,
+          "amount_idr": 11800000
         },
         {
-          "description": "Panel Surya Industri 450Wp",
-          "qty": 2,
-          "unit_price_idr": 2400000,
-          "amount_idr": 4800000
+          "description": "Pembayaran Invoice via Virtual Account",
+          "qty": 1,
+          "unit_price_idr": 2250000,
+          "amount_idr": 2250000
         }
       ],
-      "subtotal_idr": 54300000,
-      "tax_or_deduction_idr": 5973000,
-      "total_idr": 60273000,
+      "subtotal_idr": 14970000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 14945000,
       "currency": "IDR",
-      "summary_markdown": "**PT Inti Logam Nusantara** (`INV/TDG/2025/0120`) · 14 Maret 2025 · 3 item · Total: **Rp 60.273.000**"
+      "summary_markdown": "**PT Bank Inti Makmur Tbk** (`MUT/2025/11/55072`) · 05 November 2025 · 3 item · Total: **Rp 14.945.000**"
     },
     "base_output": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Inti Logam Nusantara",
-      "issuer_tax_or_reg_id": "99.374.637.2-039.000",
-      "doc_number": "INV/TDG/2025/0120",
-      "doc_date": "14 Maret 2025",
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "PT Bank Inti Makmur Tbk",
+      "issuer_tax_or_reg_id": "99.316.991.0-033.000",
+      "doc_number": "MUT/2025/11/55072",
+      "doc_date": "05 November 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Inverter Hibrida Tiga Fasa",
-          "qty": 5,
-          "unit_price_idr": 9200000,
-          "amount_idr": 46000000
+          "description": "Kredit Jasa Rekening Korporasi",
+          "qty": 2,
+          "unit_price_idr": 460000,
+          "amount_idr": 920000
         },
         {
-          "description": "Jasa Inspeksi Mekanik Berkala",
+          "description": "Transfer Masuk RTGS Mitra Kawasan",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 5900000,
+          "amount_idr": 11800000
         },
         {
-          "description": "Panel Surya Industri 450Wp",
-          "qty": 2,
-          "unit_price_idr": 2400000,
-          "amount_idr": 4800000
+          "description": "Pembayaran Invoice via Virtual Account",
+          "qty": 1,
+          "unit_price_idr": 2250000,
+          "amount_idr": 2250000
         }
       ],
-      "subtotal_idr": 54300000,
-      "tax_or_deduction_idr": 5973000,
-      "total_idr": 60273000,
+      "subtotal_idr": 14970000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 14945000,
       "currency": "IDR",
-      "summary_markdown": "PT Inti Logam Nusantara, INV/TDG/2025/0120, 14 Maret 2025, Total IDR 60.273.000"
+      "summary_markdown": "PT Bank Inti Makmur Tbk, MUT/2025/11/55072, 05 November 2025, Total IDR 14.945.000"
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -569,37 +1363,37 @@
       "exact_record_ok": 1.0
     },
     "finetuned_output": {
-      "doc_type": "invoice_b2b_kwitansi",
-      "issuer_name": "PT Inti Logam Nusantara",
-      "issuer_tax_or_reg_id": "99.374.637.2-039.000",
-      "doc_number": "INV/TDG/2025/0120",
-      "doc_date": "14 Maret 2025",
+      "doc_type": "rekening_koran_mutasi",
+      "issuer_name": "PT Bank Inti Makmur Tbk",
+      "issuer_tax_or_reg_id": "99.316.991.0-033.000",
+      "doc_number": "MUT/2025/11/55072",
+      "doc_date": "05 November 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Inverter Hibrida Tiga Fasa",
-          "qty": 5,
-          "unit_price_idr": 9200000,
-          "amount_idr": 46000000
+          "description": "Kredit Jasa Rekening Korporasi",
+          "qty": 2,
+          "unit_price_idr": 460000,
+          "amount_idr": 920000
         },
         {
-          "description": "Jasa Inspeksi Mekanik Berkala",
+          "description": "Transfer Masuk RTGS Mitra Kawasan",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 5900000,
+          "amount_idr": 11800000
         },
         {
-          "description": "Panel Surya Industri 450Wp",
-          "qty": 2,
-          "unit_price_idr": 2400000,
-          "amount_idr": 4800000
+          "description": "Pembayaran Invoice via Virtual Account",
+          "qty": 1,
+          "unit_price_idr": 2250000,
+          "amount_idr": 2250000
         }
       ],
-      "subtotal_idr": 54300000,
-      "tax_or_deduction_idr": 5973000,
-      "total_idr": 60273000,
+      "subtotal_idr": 14970000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 14945000,
       "currency": "IDR",
-      "summary_markdown": "**PT Inti Logam Nusantara** (`INV/TDG/2025/0120`) · 14 Maret 2025 · 3 item · Total: **Rp 60.273.000**"
+      "summary_markdown": "**PT Bank Inti Makmur Tbk** (`MUT/2025/11/55072`) · 05 November 2025 · 3 item · Total: **Rp 14.945.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -611,83 +1405,82 @@
     }
   },
   {
-    "id": "test_stamp_skew_degraded__struk_pos_umkm__0040",
+    "id": "test_stamp_skew_degraded__surat_jalan_logistik__0084",
     "split": "test_stamp_skew_degraded",
-    "doc_type": "struk_pos_umkm",
-    "image_filename": "test_stamp_skew_degraded__struk_pos_umkm__0040.jpg",
+    "doc_type": "surat_jalan_logistik",
+    "image_filename": "test_stamp_skew_degraded__surat_jalan_logistik__0084.jpg",
     "effects": [
       "stamp",
-      "sensor_noise",
       "lighting_tint",
       "fold_crease",
       "skew",
       "blur"
     ],
     "ground_truth": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "Apotek Nusa Indah",
-      "issuer_tax_or_reg_id": "REG-TDG-37839",
-      "doc_number": "STR-TDG-0400140",
-      "doc_date": "09 April 2025",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "CV Tunas Ekspedisi Raya",
+      "issuer_tax_or_reg_id": "99.329.632.3-034.000",
+      "doc_number": "SJ/DST-2025/0184",
+      "doc_date": "08 Januari 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Lakban Bening 2 Inci",
-          "qty": 2,
-          "unit_price_idr": 13000,
-          "amount_idr": 26000
+          "description": "Karung Tekstil Gulungan Bahan Pabrik",
+          "qty": 7,
+          "unit_price_idr": 640000,
+          "amount_idr": 4480000
         },
         {
-          "description": "Handsanitizer 100ml",
-          "qty": 1,
-          "unit_price_idr": 15000,
-          "amount_idr": 15000
+          "description": "Karton Pipa Katup & Sambungan Baja",
+          "qty": 8,
+          "unit_price_idr": 720000,
+          "amount_idr": 5760000
         },
         {
-          "description": "Mie Ayam Bakso",
+          "description": "Peti Modul Pembangkit Tenaga Surya",
           "qty": 3,
-          "unit_price_idr": 25000,
-          "amount_idr": 75000
+          "unit_price_idr": 1800000,
+          "amount_idr": 5400000
         }
       ],
-      "subtotal_idr": 116000,
-      "tax_or_deduction_idr": 11600,
-      "total_idr": 127600,
+      "subtotal_idr": 15640000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 15640000,
       "currency": "IDR",
-      "summary_markdown": "**Apotek Nusa Indah** (`STR-TDG-0400140`) · 09 April 2025 · 3 item · Total: **Rp 127.600**"
+      "summary_markdown": "**CV Tunas Ekspedisi Raya** (`SJ/DST-2025/0184`) · 08 Januari 2025 · 3 item · Total: **Rp 15.640.000**"
     },
     "base_output": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "APOTEK NUSA INDAH",
-      "issuer_tax_or_reg_id": "REG-TDG-37839",
-      "doc_number": "STR-TDG-0400140",
-      "doc_date": "09 April 2025",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "CV Tunas Ekspedisi Raya",
+      "issuer_tax_or_reg_id": "99.329.632.3-034.000",
+      "doc_number": "SJ/DST-2025/0184",
+      "doc_date": "08 Januari 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Lakban Bening 2 Inci",
-          "qty": 2,
-          "unit_price_idr": 13000,
-          "amount_idr": 26000
+          "description": "Karung Tekstil Gulungan Bahan Pabrik",
+          "qty": 7,
+          "unit_price_idr": 640000,
+          "amount_idr": 4480000
         },
         {
-          "description": "Handsanitizer 100ml",
-          "qty": 1,
-          "unit_price_idr": 15000,
-          "amount_idr": 15000
+          "description": "Karton Pipa Katup & Sambungan Baja",
+          "qty": 8,
+          "unit_price_idr": 720000,
+          "amount_idr": 5760000
         },
         {
-          "description": "Mie Ayam Bakso",
+          "description": "Peti Modul Pembangkit Tenaga Surya",
           "qty": 3,
-          "unit_price_idr": 25000,
-          "amount_idr": 75000
+          "unit_price_idr": 1800000,
+          "amount_idr": 5400000
         }
       ],
-      "subtotal_idr": 116000,
-      "tax_or_deduction_idr": 11600,
-      "total_idr": 127600,
+      "subtotal_idr": 15640000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 15640000,
       "currency": "IDR",
-      "summary_markdown": "APOTEK NUSA INDAH - STR-TDG-0400140 - 09 April 2025 - Total Rp 127.600"
+      "summary_markdown": "CV Tunas Ekspedisi Raya, SJ/DST-2025/0184, 08 Januari 2025, Total Rp 15.640.000,-"
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -698,37 +1491,37 @@
       "exact_record_ok": 1.0
     },
     "finetuned_output": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "Apotek Nusa Indah",
-      "issuer_tax_or_reg_id": "REG-TDG-37839",
-      "doc_number": "STR-TDG-0400140",
-      "doc_date": "09 April 2025",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "CV Tunas Ekspedisi Raya",
+      "issuer_tax_or_reg_id": "99.329.632.3-034.000",
+      "doc_number": "SJ/DST-2025/0184",
+      "doc_date": "08 Januari 2025",
       "recipient_name": "Sekretariat Proyek II",
       "line_items": [
         {
-          "description": "Lakban Bening 2 Inci",
-          "qty": 2,
-          "unit_price_idr": 13000,
-          "amount_idr": 26000
+          "description": "Karung Tekstil Gulungan Bahan Pabrik",
+          "qty": 7,
+          "unit_price_idr": 640000,
+          "amount_idr": 4480000
         },
         {
-          "description": "Handsanitizer 100ml",
-          "qty": 1,
-          "unit_price_idr": 15000,
-          "amount_idr": 15000
+          "description": "Karton Pipa Katup & Sambungan Baja",
+          "qty": 8,
+          "unit_price_idr": 720000,
+          "amount_idr": 5760000
         },
         {
-          "description": "Mie Ayam Bakso",
+          "description": "Peti Modul Pembangkit Tenaga Surya",
           "qty": 3,
-          "unit_price_idr": 25000,
-          "amount_idr": 75000
+          "unit_price_idr": 1800000,
+          "amount_idr": 5400000
         }
       ],
-      "subtotal_idr": 116000,
-      "tax_or_deduction_idr": 11600,
-      "total_idr": 127600,
+      "subtotal_idr": 15640000,
+      "tax_or_deduction_idr": 0,
+      "total_idr": 15640000,
       "currency": "IDR",
-      "summary_markdown": "**Apotek Nusa Indah** (`STR-TDG-0400140`) · 09 April 2025 · 3 item · Total: **Rp 127.600**"
+      "summary_markdown": "**CV Tunas Ekspedisi Raya** (`SJ/DST-2025/0184`) · 08 Januari 2025 · 3 item · Total: **Rp 15.640.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -740,251 +1533,415 @@
     }
   },
   {
-    "id": "test_stamp_skew_degraded__slip_gaji_pph21__0060",
-    "split": "test_stamp_skew_degraded",
-    "doc_type": "slip_gaji_pph21",
-    "image_filename": "test_stamp_skew_degraded__slip_gaji_pph21__0060.jpg",
+    "id": "test_camera_perspective_shadow__invoice_b2b_kwitansi__0012",
+    "split": "test_camera_perspective_shadow",
+    "doc_type": "invoice_b2b_kwitansi",
+    "image_filename": "test_camera_perspective_shadow__invoice_b2b_kwitansi__0012.jpg",
     "effects": [
-      "stamp",
-      "sensor_noise",
-      "lighting_tint",
-      "skew",
-      "blur"
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
     ],
     "ground_truth": {
-      "doc_type": "slip_gaji_pph21",
-      "issuer_name": "CV Rukun Tekstil Abadi",
-      "issuer_tax_or_reg_id": "99.316.991.6-033.000",
-      "doc_number": "SLP/TDG/2025/11/0160",
-      "doc_date": "05 November 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "CV Adi Cipta Konsultan",
+      "issuer_tax_or_reg_id": "99.494.573.3-042.000",
+      "doc_number": "INV/PDG/2025/9012",
+      "doc_date": "01 Februari 2025",
+      "recipient_name": "Kepala Subbagian Umum",
       "line_items": [
         {
-          "description": "Gaji Pokok Bulanan",
-          "qty": 1,
-          "unit_price_idr": 8000000,
-          "amount_idr": 8000000
+          "description": "Alat Uji Kelembaban Digital",
+          "qty": 4,
+          "unit_price_idr": 1350000,
+          "amount_idr": 5400000
         },
         {
-          "description": "Tunjangan Jabatan",
-          "qty": 1,
-          "unit_price_idr": 1500000,
-          "amount_idr": 1500000
+          "description": "Komponen Filter Industri HEPA",
+          "qty": 4,
+          "unit_price_idr": 750000,
+          "amount_idr": 3000000
         },
         {
-          "description": "Tunjangan Konsumsi & Harian",
-          "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
+          "description": "Stasiun Kerja Monitor Ganda",
+          "qty": 5,
+          "unit_price_idr": 5800000,
+          "amount_idr": 29000000
         },
         {
-          "description": "Tunjangan Transportasi",
-          "qty": 1,
-          "unit_price_idr": 650000,
-          "amount_idr": 650000
+          "description": "Paket Pelatihan Operator Produksi",
+          "qty": 3,
+          "unit_price_idr": 3900000,
+          "amount_idr": 11700000
         }
       ],
-      "subtotal_idr": 10750000,
-      "tax_or_deduction_idr": 537500,
-      "total_idr": 10212500,
+      "subtotal_idr": 49100000,
+      "tax_or_deduction_idr": 5401000,
+      "total_idr": 54501000,
       "currency": "IDR",
-      "summary_markdown": "**CV Rukun Tekstil Abadi** (`SLP/TDG/2025/11/0160`) · 05 November 2025 · 4 item · Total: **Rp 10.212.500**"
+      "summary_markdown": "**CV Adi Cipta Konsultan** (`INV/PDG/2025/9012`) · 01 Februari 2025 · 4 item · Total: **Rp 54.501.000**"
     },
     "base_output": {
-      "doc_type": "slip_gaji_pph21",
-      "issuer_name": "CV Rukun Tekstil Abadi",
-      "issuer_tax_or_reg_id": "99.316.991.6-033.000",
-      "doc_number": "SLP/TDG/2025/11/0160",
-      "doc_date": "05 November 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "CV Adi Cipta Konsultan",
+      "issuer_tax_or_reg_id": "99.494.573.3-042.000",
+      "doc_number": "INV/PDG/2025/9012",
+      "doc_date": "01 Februari 2025",
+      "recipient_name": "Kepala Subbagian Umum",
       "line_items": [
         {
-          "description": "Gaji Pokok Bulanan",
-          "qty": 1,
-          "unit_price_idr": 8000000,
-          "amount_idr": 8000000
+          "description": "Alat Uji Kelembaban Digital",
+          "qty": 4,
+          "unit_price_idr": 1350000,
+          "amount_idr": 5400000
         },
         {
-          "description": "Tunjangan Jabatan",
-          "qty": 1,
-          "unit_price_idr": 1500000,
-          "amount_idr": 1500000
+          "description": "Komponen Filter Industri HEPA",
+          "qty": 4,
+          "unit_price_idr": 750000,
+          "amount_idr": 3000000
         },
         {
-          "description": "Tunjangan Konsumsi & Harian",
-          "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
+          "description": "Stasius Kerja Monitor Ganda",
+          "qty": 5,
+          "unit_price_idr": 5800000,
+          "amount_idr": 29000000
         },
         {
-          "description": "Tunjangan Transportasi",
-          "qty": 1,
-          "unit_price_idr": 650000,
-          "amount_idr": 650000
+          "description": "Paket Pelatihan Operator Produksi",
+          "qty": 3,
+          "unit_price_idr": 3900000,
+          "amount_idr": 11700000
         }
       ],
-      "subtotal_idr": 10750000,
-      "tax_or_deduction_idr": -537500,
-      "total_idr": 10212500,
+      "subtotal_idr": 49100000,
+      "tax_or_deduction_idr": 5401000,
+      "total_idr": 54501000,
       "currency": "IDR",
-      "summary_markdown": "CV Rukun Tekstil Abadi mengeluarkan Slip Gaji & PPh 21 No. SLP/TDG/2025/11/0160 untuk Sekretariat Proyek II pada 05 November 2025 dengan total akhir Rp 10.212.500."
+      "summary_markdown": "CV Adi Cipta Konsultan mengeluarkan invoice B2B kwitansi nomor INV/PDG/2025/9012 tanggal 01 Februari 2025 dengan total Rp 54.501.000,-"
     },
     "base_scores": {
       "json_valid": 1.0,
       "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 0.0,
+      "field_acc": 0.8888888888888888,
+      "exact_record_ok": 0.0
+    },
+    "finetuned_output": {
+      "doc_type": "invoice_b2b_kwitansi",
+      "issuer_name": "CV Adi Cipta Konsultan",
+      "issuer_tax_or_reg_id": "99.494.573.3-042.000",
+      "doc_number": "INV/PG/2025/9012",
+      "doc_date": "01 Februari 2025",
+      "recipient_name": "Kepala Subbagian Umum",
+      "line_items": [
+        {
+          "description": "Alat Uji Kelembaban Digital",
+          "qty": 4,
+          "unit_price_idr": 1350000,
+          "amount_idr": 5400000
+        },
+        {
+          "description": "Komponen Filter Industri HEPA",
+          "qty": 4,
+          "unit_price_idr": 750000,
+          "amount_idr": 3000000
+        },
+        {
+          "description": "Stasium Kerja Monitor Ganda",
+          "qty": 5,
+          "unit_price_idr": 5800000,
+          "amount_idr": 29000000
+        },
+        {
+          "description": "Paket Pelatihan Operator Produksi",
+          "qty": 3,
+          "unit_price_idr": 3900000,
+          "amount_idr": 11700000
+        }
+      ],
+      "subtotal_idr": 49100000,
+      "tax_or_deduction_idr": 5401000,
+      "total_idr": 54501000,
+      "currency": "IDR",
+      "summary_markdown": "**CV Adi Cipta Konsultan** (`INV/PG/2025/9012`) · 01 Februari 2025 · 4 item · Total: **Rp 54.501.000**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 0.0,
+      "total_ok": 1.0,
+      "line_items_ok": 0.0,
+      "field_acc": 0.7777777777777778,
+      "exact_record_ok": 0.0
+    }
+  },
+  {
+    "id": "test_camera_perspective_shadow__struk_pos_umkm__0024",
+    "split": "test_camera_perspective_shadow",
+    "doc_type": "struk_pos_umkm",
+    "image_filename": "test_camera_perspective_shadow__struk_pos_umkm__0024.jpg",
+    "effects": [
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
+    ],
+    "ground_truth": {
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "Depot Mie Kenangan",
+      "issuer_tax_or_reg_id": "REG-05-21623",
+      "doc_number": "POS/05/0925/9024",
+      "doc_date": "16 September 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
+      "line_items": [
+        {
+          "description": "Map Dokumen Plastik",
+          "qty": 4,
+          "unit_price_idr": 7000,
+          "amount_idr": 28000
+        },
+        {
+          "description": "Es Cokelat Klasik",
+          "qty": 4,
+          "unit_price_idr": 21000,
+          "amount_idr": 84000
+        },
+        {
+          "description": "Kopi Hitam Tubruk",
+          "qty": 2,
+          "unit_price_idr": 12000,
+          "amount_idr": 24000
+        },
+        {
+          "description": "Dimsum Ayam 4pcs",
+          "qty": 3,
+          "unit_price_idr": 22000,
+          "amount_idr": 66000
+        }
+      ],
+      "subtotal_idr": 202000,
+      "tax_or_deduction_idr": 20200,
+      "total_idr": 222200,
+      "currency": "IDR",
+      "summary_markdown": "**Depot Mie Kenangan** (`POS/05/0925/9024`) · 16 September 2025 · 4 item · Total: **Rp 222.200**"
+    },
+    "base_output": {
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "DEPOT MIE KENANGAN",
+      "issuer_tax_or_reg_id": "REG-05-21623",
+      "doc_number": "POS/05/0925/9024",
+      "doc_date": "16 September 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
+      "line_items": [
+        {
+          "description": "Map Dokumen Plastik",
+          "qty": 4,
+          "unit_price_idr": 7000,
+          "amount_idr": 28000
+        },
+        {
+          "description": "Es Cokelat Klasik",
+          "qty": 4,
+          "unit_price_idr": 21000,
+          "amount_idr": 84000
+        },
+        {
+          "description": "Kopi Hitam Tubruk",
+          "qty": 2,
+          "unit_price_idr": 12000,
+          "amount_idr": 24000
+        },
+        {
+          "description": "Dimsum Ayam 4pcs",
+          "qty": 3,
+          "unit_price_idr": 22000,
+          "amount_idr": 66000
+        }
+      ],
+      "subtotal_idr": 202000,
+      "tax_or_deduction_idr": 20200,
+      "total_idr": 222200,
+      "currency": "IDR",
+      "summary_markdown": "DEPOT MIE KENANGAN (POS/05/0925/9024) pada 16 September 2025 menghasilkan total bayar Rp222.200 untuk pesanan 4 Map Plastik, 4 Es Cokelat, 2 Kopi Hitam, dan 3 Dimsum Ayam dengan diskon 10%."
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    },
+    "finetuned_output": {
+      "doc_type": "struk_pos_umkm",
+      "issuer_name": "Depot Mie Kenangan",
+      "issuer_tax_or_reg_id": "REG-05-21623",
+      "doc_number": "POS/05/0925/9024",
+      "doc_date": "16 September 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
+      "line_items": [
+        {
+          "description": "Map Dokumen Plastik",
+          "qty": 4,
+          "unit_price_idr": 7000,
+          "amount_idr": 28000
+        },
+        {
+          "description": "Es Cokelat Klasik",
+          "qty": 4,
+          "unit_price_idr": 21000,
+          "amount_idr": 84000
+        },
+        {
+          "description": "Kopi Hitam Tubruk",
+          "qty": 2,
+          "unit_price_idr": 12000,
+          "amount_idr": 24000
+        },
+        {
+          "description": "Dimsum Ayam 4pcs",
+          "qty": 3,
+          "unit_price_idr": 22000,
+          "amount_idr": 66000
+        }
+      ],
+      "subtotal_idr": 202000,
+      "tax_or_deduction_idr": 20200,
+      "total_idr": 222200,
+      "currency": "IDR",
+      "summary_markdown": "**Depot Mie Kenangan** (`POS/05/0925/9024`) · 16 September 2025 · 4 item · Total: **Rp 222.200**"
+    },
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 1.0,
+      "total_ok": 1.0,
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
+    }
+  },
+  {
+    "id": "test_camera_perspective_shadow__nota_retribusi_pemda__0048",
+    "split": "test_camera_perspective_shadow",
+    "doc_type": "nota_retribusi_pemda",
+    "image_filename": "test_camera_perspective_shadow__nota_retribusi_pemda__0048.jpg",
+    "effects": [
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
+    ],
+    "ground_truth": {
+      "doc_type": "nota_retribusi_pemda",
+      "issuer_name": "Dinas PU & Tata Ruang Kab. Baruna",
+      "issuer_tax_or_reg_id": "REG-05-59946",
+      "doc_number": "SKRD/UPTD/9048/2025",
+      "doc_date": "16 Agustus 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
+      "line_items": [
+        {
+          "description": "Biaya Pemeriksaan Instalasi",
+          "qty": 2,
+          "unit_price_idr": 190000,
+          "amount_idr": 380000
+        },
+        {
+          "description": "Retribusi Pengujian Konstruksi",
+          "qty": 3,
+          "unit_price_idr": 450000,
+          "amount_idr": 1350000
+        },
+        {
+          "description": "Retribusi Izin Trayek Lokal",
+          "qty": 1,
+          "unit_price_idr": 300000,
+          "amount_idr": 300000
+        }
+      ],
+      "subtotal_idr": 2030000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 2055000,
+      "currency": "IDR",
+      "summary_markdown": "**Dinas PU & Tata Ruang Kab. Baruna** (`SKRD/UPTD/9048/2025`) · 16 Agustus 2025 · 3 item · Total: **Rp 2.055.000**"
+    },
+    "base_output": {
+      "doc_type": "nota_retribusi_pemda",
+      "issuer_name": "Dinas PU & Tata Ruang Kab. Baruna",
+      "issuer_tax_or_reg_id": "REG-05-59946",
+      "doc_number": "SKRD/UPDT/9048/2025",
+      "doc_date": "16 Agustus 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
+      "line_items": [
+        {
+          "description": "Biaya Pemeriksaan Instalasi",
+          "qty": 2,
+          "unit_price_idr": 190000,
+          "amount_idr": 380000
+        },
+        {
+          "description": "Retribusi Pengujian Konstruksi",
+          "qty": 3,
+          "unit_price_idr": 450000,
+          "amount_idr": 1350000
+        },
+        {
+          "description": "Retribusi Izin Trayek Lokal",
+          "qty": 1,
+          "unit_price_idr": 300000,
+          "amount_idr": 300000
+        }
+      ],
+      "subtotal_idr": 2030000,
+      "tax_or_deduction_idr": 25000,
+      "total_idr": 2055000,
+      "currency": "IDR",
+      "summary_markdown": "Dinas PU & Tata Ruang Kab. Baruna, Nomor SKRD/UPDT/9048/2025, 16 Agustus 2025, Total Rp 2.055.000,-"
+    },
+    "base_scores": {
+      "json_valid": 1.0,
+      "doc_number_ok": 0.0,
       "total_ok": 1.0,
       "line_items_ok": 1.0,
       "field_acc": 0.8888888888888888,
       "exact_record_ok": 0.0
     },
     "finetuned_output": {
-      "doc_type": "slip_gaji_pph21",
-      "issuer_name": "CV Rukun Tekstil Abadi",
-      "issuer_tax_or_reg_id": "99.316.991.6-033.000",
-      "doc_number": "SLP/TDG/2025/11/0160",
-      "doc_date": "05 November 2025",
-      "recipient_name": "Sekretariat Proyek II",
-      "line_items": [
-        {
-          "description": "Gaji Pokok Bulanan",
-          "qty": 1,
-          "unit_price_idr": 8000000,
-          "amount_idr": 8000000
-        },
-        {
-          "description": "Tunjangan Jabatan",
-          "qty": 1,
-          "unit_price_idr": 1500000,
-          "amount_idr": 1500000
-        },
-        {
-          "description": "Tunjangan Konsumsi & Harian",
-          "qty": 1,
-          "unit_price_idr": 600000,
-          "amount_idr": 600000
-        },
-        {
-          "description": "Tunjangan Transportasi",
-          "qty": 1,
-          "unit_price_idr": 650000,
-          "amount_idr": 650000
-        }
-      ],
-      "subtotal_idr": 10750000,
-      "tax_or_deduction_idr": 537500,
-      "total_idr": 10212500,
-      "currency": "IDR",
-      "summary_markdown": "**CV Rukun Tekstil Abadi** (`SLP/TDG/2025/11/0160`) · 05 November 2025 · 4 item · Total: **Rp 10.212.500**"
-    },
-    "finetuned_scores": {
-      "json_valid": 1.0,
-      "doc_number_ok": 1.0,
-      "total_ok": 1.0,
-      "line_items_ok": 1.0,
-      "field_acc": 1.0,
-      "exact_record_ok": 1.0
-    }
-  },
-  {
-    "id": "test_stamp_skew_degraded__nota_retribusi_pemda__0080",
-    "split": "test_stamp_skew_degraded",
-    "doc_type": "nota_retribusi_pemda",
-    "image_filename": "test_stamp_skew_degraded__nota_retribusi_pemda__0080.jpg",
-    "effects": [
-      "stamp",
-      "sensor_noise",
-      "lighting_tint",
-      "skew",
-      "blur"
-    ],
-    "ground_truth": {
       "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Taman Niaga",
-      "issuer_tax_or_reg_id": "REG-TDG-37327",
-      "doc_number": "SKRD/TDG/0180/2025",
-      "doc_date": "20 Agustus 2025",
-      "recipient_name": "Sekretariat Proyek II",
+      "issuer_name": "Dinas PU & Tata Ruang Kab. Baruna",
+      "issuer_tax_or_reg_id": "REG-05-59946",
+      "doc_number": "SKRD/UPDT/9048/2025",
+      "doc_date": "16 Agustus 2025",
+      "recipient_name": "PT Sentra Koperasi Jaya",
       "line_items": [
         {
-          "description": "Retribusi Angkutan Barang Daerah",
-          "qty": 3,
-          "unit_price_idr": 225000,
-          "amount_idr": 675000
+          "description": "Biaya Pemeriksaan Instalasi",
+          "qty": 2,
+          "unit_price_idr": 190000,
+          "amount_idr": 380000
         },
         {
-          "description": "Biaya Legalisasi Dokumen",
-          "qty": 2,
-          "unit_price_idr": 50000,
-          "amount_idr": 100000
-        }
-      ],
-      "subtotal_idr": 775000,
-      "tax_or_deduction_idr": 25000,
-      "total_idr": 800000,
-      "currency": "IDR",
-      "summary_markdown": "**UPTD Taman Niaga** (`SKRD/TDG/0180/2025`) · 20 Agustus 2025 · 2 item · Total: **Rp 800.000**"
-    },
-    "base_output": {
-      "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Taman Niaga",
-      "issuer_tax_or_reg_id": "REG-TDG-37327",
-      "doc_number": "SKRD/TDG/0180/2025",
-      "doc_date": "20 Agustus 2025",
-      "recipient_name": "Sekretariat Proyek II",
-      "line_items": [
-        {
-          "description": "Retribusi Angkutan Barang Daerah",
+          "description": "Retribusi Pengujian Konstruksi",
           "qty": 3,
-          "unit_price_idr": 225000,
-          "amount_idr": 675000
+          "unit_price_idr": 450000,
+          "amount_idr": 1350000
         },
         {
-          "description": "Biaya Legalisasi Dokumen",
-          "qty": 2,
-          "unit_price_idr": 50000,
-          "amount_idr": 100000
+          "description": "Retribusi Izin Trayek Lokal",
+          "qty": 1,
+          "unit_price_idr": 300000,
+          "amount_idr": 300000
         }
       ],
-      "subtotal_idr": 775000,
+      "subtotal_idr": 2030000,
       "tax_or_deduction_idr": 25000,
-      "total_idr": 800000,
+      "total_idr": 2055000,
       "currency": "IDR",
-      "summary_markdown": "UPTD Taman Niaga (REG-TDG-37327) mengeluarkan Nota Retribusi Daerah No. SKRD/TDG/0180/2025 tanggal 20 Agustus 2025 kepada Sekretariat Proyek II dengan total Rp800.000,-"
-    },
-    "base_scores": {
-      "json_valid": 1.0,
-      "doc_number_ok": 1.0,
-      "total_ok": 1.0,
-      "line_items_ok": 1.0,
-      "field_acc": 1.0,
-      "exact_record_ok": 1.0
-    },
-    "finetuned_output": {
-      "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Taman Niaga",
-      "issuer_tax_or_reg_id": "REG-TDG-37327",
-      "doc_number": "SKRD/TDG/0.180/2025",
-      "doc_date": "20 Agustus 2025",
-      "recipient_name": "Sekretariat Proyek II",
-      "line_items": [
-        {
-          "description": "Retribusi Angkutan Barang Daerah",
-          "qty": 3,
-          "unit_price_idr": 225000,
-          "amount_idr": 675000
-        },
-        {
-          "description": "Biaya Legalisasi Dokumen",
-          "qty": 2,
-          "unit_price_idr": 50000,
-          "amount_idr": 100000
-        }
-      ],
-      "subtotal_idr": 775000,
-      "tax_or_deduction_idr": 25000,
-      "total_idr": 800000,
-      "currency": "IDR",
-      "summary_markdown": "**UPTD Taman Niaga** (`SKRD/TDG/0.180/2025`) · 20 Agustus 2025 · 2 item · Total: **Rp 800.000**"
+      "summary_markdown": "**Dinas PU & Tata Ruang Kab. Baruna** (`SKRD/UPDT/9048/2025`) · 16 Agustus 2025 · 3 item · Total: **Rp 2.055.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -996,106 +1953,105 @@
     }
   },
   {
-    "id": "test_stamp_skew_degraded__surat_resmi_sk_disposisi__0100",
-    "split": "test_stamp_skew_degraded",
+    "id": "test_camera_perspective_shadow__surat_resmi_sk_disposisi__0060",
+    "split": "test_camera_perspective_shadow",
     "doc_type": "surat_resmi_sk_disposisi",
-    "image_filename": "test_stamp_skew_degraded__surat_resmi_sk_disposisi__0100.jpg",
+    "image_filename": "test_camera_perspective_shadow__surat_resmi_sk_disposisi__0060.jpg",
     "effects": [
-      "stamp",
-      "sensor_noise",
-      "lighting_tint",
-      "fold_crease",
-      "skew",
-      "blur"
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
     ],
     "ground_truth": {
       "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Direktorat Tata Kelola Digital",
-      "issuer_tax_or_reg_id": "REG-TDG-39027",
-      "doc_number": "800/SK-TDG-0200/2025",
-      "doc_date": "11 Juli 2025",
-      "recipient_name": "PT Utama Distribusi Timika",
+      "issuer_name": "Sekretariat Dewan Transportasi",
+      "issuer_tax_or_reg_id": "REG-05-18052",
+      "doc_number": "850/SK-9060/II/2025",
+      "doc_date": "15 Februari 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Anggaran Jasa Inspeksi Mekanik Berkala",
+          "description": "Anggaran Paket Pelatihan Operator Produksi",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 3900000,
+          "amount_idr": 7800000
         },
         {
-          "description": "Anggaran Inverter Hibrida Tiga Fasa",
-          "qty": 3,
-          "unit_price_idr": 9200000,
-          "amount_idr": 27600000
+          "description": "Anggaran Komponen Filter Industri HEPA",
+          "qty": 2,
+          "unit_price_idr": 750000,
+          "amount_idr": 1500000
         }
       ],
-      "subtotal_idr": 31100000,
+      "subtotal_idr": 9300000,
       "tax_or_deduction_idr": 0,
-      "total_idr": 31100000,
+      "total_idr": 9300000,
       "currency": "IDR",
-      "summary_markdown": "**Direktorat Tata Kelola Digital** (`800/SK-TDG-0200/2025`) · 11 Juli 2025 · 2 item · Total: **Rp 31.100.000**"
+      "summary_markdown": "**Sekretariat Dewan Transportasi** (`850/SK-9060/II/2025`) · 15 Februari 2025 · 2 item · Total: **Rp 9.300.000**"
     },
     "base_output": {
       "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Direktorat Tata Kelola Digital",
-      "issuer_tax_or_reg_id": "REG-TDG-39027",
-      "doc_number": "800/SK-TDG-0200/2025",
-      "doc_date": "11 Juli 2025",
-      "recipient_name": "PT Utama Distribusi Timika",
+      "issuer_name": "Sekretariat Dewan Transportasi",
+      "issuer_tax_or_reg_id": "REG-05-18052",
+      "doc_number": "850/SK-9060/II/2025",
+      "doc_date": "15 Februari 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Anggaran Jasa Inspeksi Mekanik Berkala",
+          "description": "Anggaran Paket Pelatihan Operator Produksi",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 3900000,
+          "amount_idr": 7800000
         },
         {
-          "description": "Anggaran Inverter Hidrida Tiga Fasa",
-          "qty": 3,
-          "unit_price_idr": 9200000,
-          "amount_idr": 27600000
+          "description": "Anggaran Komponen Filter Industri HEPA",
+          "qty": 2,
+          "unit_price_idr": 750000,
+          "amount_idr": 1500000
         }
       ],
-      "subtotal_idr": 31100000,
+      "subtotal_idr": 9300000,
       "tax_or_deduction_idr": 0,
-      "total_idr": 31100000,
+      "total_idr": 9300000,
       "currency": "IDR",
-      "summary_markdown": "Direktorat Tata Kelola Digital, Nomor 800/SK-TDG-0200/2025, 11 Juli 2025, total Rp 31.100.000"
+      "summary_markdown": "Sekretariat Dewan Transportasi, 850/SK-9060/II/2025, 15 Februari 2025, total Rp 9.300.000"
     },
     "base_scores": {
       "json_valid": 1.0,
       "doc_number_ok": 1.0,
       "total_ok": 1.0,
-      "line_items_ok": 0.0,
-      "field_acc": 0.8888888888888888,
-      "exact_record_ok": 0.0
+      "line_items_ok": 1.0,
+      "field_acc": 1.0,
+      "exact_record_ok": 1.0
     },
     "finetuned_output": {
       "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Direktorat Tata Kelola Digital",
-      "issuer_tax_or_reg_id": "REG-TDG-39027",
-      "doc_number": "800/SK-TDG-0200/2025",
-      "doc_date": "11 Juli 2025",
-      "recipient_name": "PT Utama Distribusi Timika",
+      "issuer_name": "Sekretariat Dewan Transportasi",
+      "issuer_tax_or_reg_id": "REG-05-18052",
+      "doc_number": "850/SK-9060/II/2025",
+      "doc_date": "15 Februari 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Anggaran Jasa Inspeksi Mekanik Berkala",
+          "description": "Anggaran Paket Pelatihan Operator Produksi",
           "qty": 2,
-          "unit_price_idr": 1750000,
-          "amount_idr": 3500000
+          "unit_price_idr": 3900000,
+          "amount_idr": 7800000
         },
         {
-          "description": "Anggaran Inverter Hibrida Tiga Fasa",
-          "qty": 3,
-          "unit_price_idr": 9200000,
-          "amount_idr": 27600000
+          "description": "Anggaran Komponen Filter Industri HEPA",
+          "qty": 2,
+          "unit_price_idr": 750000,
+          "amount_idr": 1500000
         }
       ],
-      "subtotal_idr": 31100000,
+      "subtotal_idr": 9300000,
       "tax_or_deduction_idr": 0,
-      "total_idr": 31100000,
+      "total_idr": 9300000,
       "currency": "IDR",
-      "summary_markdown": "**Direktorat Tata Kelola Digital** (`800/SK-TDG-0200/2025`) · 11 Juli 2025 · 2 item · Total: **Rp 31.100.000**"
+      "summary_markdown": "**Sekretariat Dewan Transportasi** (`850/SK-9060/II/2025`) · 15 Februari 2025 · 2 item · Total: **Rp 9.300.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -1107,67 +2063,95 @@
     }
   },
   {
-    "id": "test_public_forms_sk__nota_retribusi_pemda__0000",
-    "split": "test_public_forms_sk",
-    "doc_type": "nota_retribusi_pemda",
-    "image_filename": "test_public_forms_sk__nota_retribusi_pemda__0000.jpg",
+    "id": "test_camera_perspective_shadow__surat_jalan_logistik__0084",
+    "split": "test_camera_perspective_shadow",
+    "doc_type": "surat_jalan_logistik",
+    "image_filename": "test_camera_perspective_shadow__surat_jalan_logistik__0084.jpg",
     "effects": [
       "stamp",
-      "lighting_tint"
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
     ],
     "ground_truth": {
-      "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Metrologi Daerah",
-      "issuer_tax_or_reg_id": "REG-TPB-42452",
-      "doc_number": "SKRD/TPB/0100/2025",
-      "doc_date": "16 September 2025",
-      "recipient_name": "PT Sentra Koperasi Jaya",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "PT Cahaya Kurir Barat",
+      "issuer_tax_or_reg_id": "99.430.342.3-044.000",
+      "doc_number": "SJ/ARM-2025/0184",
+      "doc_date": "18 Oktober 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Biaya Pemeriksaan Instalasi",
-          "qty": 2,
-          "unit_price_idr": 190000,
-          "amount_idr": 380000
+          "description": "Koli Filter Udara HEPA Ruangan Bersih",
+          "qty": 10,
+          "unit_price_idr": 960000,
+          "amount_idr": 9600000
         },
         {
-          "description": "Retribusi Izin Trayek Lokal",
-          "qty": 1,
-          "unit_price_idr": 300000,
-          "amount_idr": 300000
+          "description": "Peti Monitor Kerja & Stasiun Operator",
+          "qty": 6,
+          "unit_price_idr": 1680000,
+          "amount_idr": 10080000
+        },
+        {
+          "description": "Palet Bahan Kemasan Plastik Industri",
+          "qty": 5,
+          "unit_price_idr": 450000,
+          "amount_idr": 2250000
+        },
+        {
+          "description": "Karton Alat Ukur Kelembaban Digital",
+          "qty": 6,
+          "unit_price_idr": 840000,
+          "amount_idr": 5040000
         }
       ],
-      "subtotal_idr": 680000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 680000,
+      "subtotal_idr": 26970000,
+      "tax_or_deduction_idr": 100000,
+      "total_idr": 27070000,
       "currency": "IDR",
-      "summary_markdown": "**UPTD Metrologi Daerah** (`SKRD/TPB/0100/2025`) · 16 September 2025 · 2 item · Total: **Rp 680.000**"
+      "summary_markdown": "**PT Cahaya Kurir Barat** (`SJ/ARM-2025/0184`) · 18 Oktober 2025 · 4 item · Total: **Rp 27.070.000**"
     },
     "base_output": {
-      "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Metrologi Daerah",
-      "issuer_tax_or_reg_id": "REG-TPB-42452",
-      "doc_number": "SKRD/TPB/0100/2025",
-      "doc_date": "16 September 2025",
-      "recipient_name": "PT Sentra Koperasi Jaya",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "PT Cahaya Kurir Barat",
+      "issuer_tax_or_reg_id": "99.430.342.3-044.000",
+      "doc_number": "SJ/ARM-2025/0184",
+      "doc_date": "18 Oktober 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Biaya Pemeriksaan Instalasi",
-          "qty": 2,
-          "unit_price_idr": 190000,
-          "amount_idr": 380000
+          "description": "Koli Filter Udara HEPA Ruangan Bersih",
+          "qty": 10,
+          "unit_price_idr": 960000,
+          "amount_idr": 9600000
         },
         {
-          "description": "Retribusi Izin Trayek Lokal",
-          "qty": 1,
-          "unit_price_idr": 300000,
-          "amount_idr": 300000
+          "description": "Peti Monitor Kerja & Stasiun Operator",
+          "qty": 6,
+          "unit_price_idr": 1680000,
+          "amount_idr": 10080000
+        },
+        {
+          "description": "Palet Bahan Kemasan Plastik Industri",
+          "qty": 5,
+          "unit_price_idr": 450000,
+          "amount_idr": 2250000
+        },
+        {
+          "description": "Karton Alat Ukur Kelembaban Digital",
+          "qty": 6,
+          "unit_price_idr": 840000,
+          "amount_idr": 5040000
         }
       ],
-      "subtotal_idr": 680000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 680000,
+      "subtotal_idr": 26970000,
+      "tax_or_deduction_idr": 100000,
+      "total_idr": 27070000,
       "currency": "IDR",
-      "summary_markdown": "UPTD Metrologi Daerah, SKRD/TPB/0100/2025, 16 September 2025, total Rp 680.000"
+      "summary_markdown": "PT Cahaya Kurir Barat (SJ/ARM-2025/0184) mengirim barang ke Sdr. Budi Santoso pada 18 Oktober 2025 dengan total nilai pengiriman Rp 27.070.000."
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -1178,31 +2162,43 @@
       "exact_record_ok": 1.0
     },
     "finetuned_output": {
-      "doc_type": "nota_retribusi_pemda",
-      "issuer_name": "UPTD Metrologi Daerah",
-      "issuer_tax_or_reg_id": "REG-TPB-42452",
-      "doc_number": "SKRD/TPB/0100/2025",
-      "doc_date": "16 September 2025",
-      "recipient_name": "PT Sentra Koperasi Jaya",
+      "doc_type": "surat_jalan_logistik",
+      "issuer_name": "PT Cahaya Kurir Barat",
+      "issuer_tax_or_reg_id": "99.430.342.3-044.000",
+      "doc_number": "SJ/ARM-2025/0184",
+      "doc_date": "18 Oktober 2025",
+      "recipient_name": "Sdr. Budi Santoso",
       "line_items": [
         {
-          "description": "Biaya Pemeriksaan Instalasi",
-          "qty": 2,
-          "unit_price_idr": 190000,
-          "amount_idr": 380000
+          "description": "Koli Filter Udara HEPA Ruangan Bersih",
+          "qty": 10,
+          "unit_price_idr": 960000,
+          "amount_idr": 9600000
         },
         {
-          "description": "Retribusi Izin Trayek Lokal",
-          "qty": 1,
-          "unit_price_idr": 300000,
-          "amount_idr": 300000
+          "description": "Peti Monitor Kerja & Stasiun Operator",
+          "qty": 6,
+          "unit_price_idr": 1680000,
+          "amount_idr": 10080000
+        },
+        {
+          "description": "Palet Bahan Kemasan Plastik Industri",
+          "qty": 5,
+          "unit_price_idr": 450000,
+          "amount_idr": 2250000
+        },
+        {
+          "description": "Karton Alat Ukur Kelembaban Digital",
+          "qty": 6,
+          "unit_price_idr": 840000,
+          "amount_idr": 5040000
         }
       ],
-      "subtotal_idr": 680000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 680000,
+      "subtotal_idr": 26970000,
+      "tax_or_deduction_idr": 100000,
+      "total_idr": 27070000,
       "currency": "IDR",
-      "summary_markdown": "**UPTD Metrologi Daerah** (`SKRD/TPB/0100/2025`) · 16 September 2025 · 2 item · Total: **Rp 680.000**"
+      "summary_markdown": "**PT Cahaya Kurir Barat** (`SJ/ARM-2025/0184`) · 18 Oktober 2025 · 4 item · Total: **Rp 27.070.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,
@@ -1214,91 +2210,71 @@
     }
   },
   {
-    "id": "test_public_forms_sk__struk_pos_umkm__0040",
-    "split": "test_public_forms_sk",
-    "doc_type": "struk_pos_umkm",
-    "image_filename": "test_public_forms_sk__struk_pos_umkm__0040.jpg",
+    "id": "test_camera_perspective_shadow__formulir_layanan_bpjs_publik__0096",
+    "split": "test_camera_perspective_shadow",
+    "doc_type": "formulir_layanan_bpjs_publik",
+    "image_filename": "test_camera_perspective_shadow__formulir_layanan_bpjs_publik__0096.jpg",
     "effects": [
       "stamp",
-      "lighting_tint"
+      "perspective_warp",
+      "desk_backdrop",
+      "phone_shadow",
+      "paper_wave_illumination",
+      "vignette_flash_sheen"
     ],
     "ground_truth": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "Toko Buku Cendekia",
-      "issuer_tax_or_reg_id": "REG-TPB-41029",
-      "doc_number": "STR-TPB-0900140",
-      "doc_date": "05 September 2025",
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "Klinik Pratama Mitra Sehat",
+      "issuer_tax_or_reg_id": "REG-05-26337",
+      "doc_number": "FMP/PKM/2025/11/0196",
+      "doc_date": "15 November 2025",
       "recipient_name": "PT Sentra Koperasi Jaya",
       "line_items": [
         {
-          "description": "Es Cokelat Klasik",
+          "description": "Pemeriksaan Fungsi Hati & Ginjal Lengkap",
+          "qty": 3,
+          "unit_price_idr": 340000,
+          "amount_idr": 1020000
+        },
+        {
+          "description": "Iuran Kepesertaan Jaminan Pensiun Bulanan",
           "qty": 1,
-          "unit_price_idr": 21000,
-          "amount_idr": 21000
-        },
-        {
-          "description": "Map Dokumen Plastik",
-          "qty": 4,
-          "unit_price_idr": 7000,
-          "amount_idr": 28000
-        },
-        {
-          "description": "Dimsum Ayam 4pcs",
-          "qty": 2,
-          "unit_price_idr": 22000,
-          "amount_idr": 44000
-        },
-        {
-          "description": "Kopi Hitam Tubruk",
-          "qty": 4,
-          "unit_price_idr": 12000,
-          "amount_idr": 48000
+          "unit_price_idr": 180000,
+          "amount_idr": 180000
         }
       ],
-      "subtotal_idr": 141000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 141000,
+      "subtotal_idr": 1200000,
+      "tax_or_deduction_idr": 10000,
+      "total_idr": 1210000,
       "currency": "IDR",
-      "summary_markdown": "**Toko Buku Cendekia** (`STR-TPB-0900140`) · 05 September 2025 · 4 item · Total: **Rp 141.000**"
+      "summary_markdown": "**Klinik Pratama Mitra Sehat** (`FMP/PKM/2025/11/0196`) · 15 November 2025 · 2 item · Total: **Rp 1.210.000**"
     },
     "base_output": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "TOKO BUKU CENDEKIA",
-      "issuer_tax_or_reg_id": "REG-TPB-41029",
-      "doc_number": "STR-TPB-0900140",
-      "doc_date": "05 September 2025",
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "Klinik Pratama Mitra Sehat",
+      "issuer_tax_or_reg_id": "REG-05-26337",
+      "doc_number": "FMP/PKM/2025/11/0196",
+      "doc_date": "15 November 2025",
       "recipient_name": "PT Sentra Koperasi Jaya",
       "line_items": [
         {
-          "description": "Es Cokelat Klasik",
+          "description": "Pemeriksaan Fungsi Hati & Ginjal Lengkap",
+          "qty": 3,
+          "unit_price_idr": 340000,
+          "amount_idr": 1020000
+        },
+        {
+          "description": "Iuran Kepesertaan Jaminan Pensiun Bulanan",
           "qty": 1,
-          "unit_price_idr": 21000,
-          "amount_idr": 21000
-        },
-        {
-          "description": "Map Dokumen Plastik",
-          "qty": 4,
-          "unit_price_idr": 7000,
-          "amount_idr": 28000
-        },
-        {
-          "description": "Dimsum Ayam 4pcs",
-          "qty": 2,
-          "unit_price_idr": 22000,
-          "amount_idr": 44000
-        },
-        {
-          "description": "Kopi Hitam Tubruk",
-          "qty": 4,
-          "unit_price_idr": 12000,
-          "amount_idr": 48000
+          "unit_price_idr": 180000,
+          "amount_idr": 180000
         }
       ],
-      "subtotal_idr": 141000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 141000,
+      "subtotal_idr": 1200000,
+      "tax_or_deduction_idr": 10000,
+      "total_idr": 1210000,
       "currency": "IDR",
-      "summary_markdown": "TOKO BUKU CENDEKIA STR-TPB-0900140 05 September 2025 PT Sentra Koperasi Jaya Rp 141.000"
+      "summary_markdown": "Klinik Pratama Mitra Sehat (REG-05-26337) mengeluarkan formulir layanan BPJS pada 15 November 2025 untuk PT Sentra Koperasi Jaya dengan total pembayaran Rp 1.210.000."
     },
     "base_scores": {
       "json_valid": 1.0,
@@ -1309,150 +2285,31 @@
       "exact_record_ok": 1.0
     },
     "finetuned_output": {
-      "doc_type": "struk_pos_umkm",
-      "issuer_name": "Toko Buku Cendekia",
-      "issuer_tax_or_reg_id": "REG-TPB-41029",
-      "doc_number": "STR-TPB-0900140",
-      "doc_date": "05 September 2025",
+      "doc_type": "formulir_layanan_bpjs_publik",
+      "issuer_name": "Klinik Pratama Mitra Sehat",
+      "issuer_tax_or_reg_id": "REG-05-26337",
+      "doc_number": "FMP/PKM/2025/11/0196",
+      "doc_date": "15 November 2025",
       "recipient_name": "PT Sentra Koperasi Jaya",
       "line_items": [
         {
-          "description": "Es Cokelat Klasik",
-          "qty": 1,
-          "unit_price_idr": 21000,
-          "amount_idr": 21000
-        },
-        {
-          "description": "Map Dokumen Plastik",
-          "qty": 4,
-          "unit_price_idr": 7000,
-          "amount_idr": 28000
-        },
-        {
-          "description": "Dimsum Ayam 4pcs",
-          "qty": 2,
-          "unit_price_idr": 22000,
-          "amount_idr": 44000
-        },
-        {
-          "description": "Kopi Hitam Tubruk",
-          "qty": 4,
-          "unit_price_idr": 12000,
-          "amount_idr": 48000
-        }
-      ],
-      "subtotal_idr": 141000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 141000,
-      "currency": "IDR",
-      "summary_markdown": "**Toko Buku Cendekia** (`STR-TPB-0900140`) · 05 September 2025 · 4 item · Total: **Rp 141.000**"
-    },
-    "finetuned_scores": {
-      "json_valid": 1.0,
-      "doc_number_ok": 1.0,
-      "total_ok": 1.0,
-      "line_items_ok": 1.0,
-      "field_acc": 1.0,
-      "exact_record_ok": 1.0
-    }
-  },
-  {
-    "id": "test_public_forms_sk__surat_resmi_sk_disposisi__0080",
-    "split": "test_public_forms_sk",
-    "doc_type": "surat_resmi_sk_disposisi",
-    "image_filename": "test_public_forms_sk__surat_resmi_sk_disposisi__0080.jpg",
-    "effects": [
-      "stamp",
-      "lighting_tint"
-    ],
-    "ground_truth": {
-      "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Pusat Layanan Perizinan Terpadu",
-      "issuer_tax_or_reg_id": "REG-TPB-44252",
-      "doc_number": "800/SK-TPB-0180/2025",
-      "doc_date": "18 Maret 2025",
-      "recipient_name": "Kepala Subbagian Umum",
-      "line_items": [
-        {
-          "description": "Anggaran Komponen Filter Industri HEPA",
-          "qty": 1,
-          "unit_price_idr": 750000,
-          "amount_idr": 750000
-        },
-        {
-          "description": "Anggaran Paket Pelatihan Operator Produksi",
+          "description": "Pemeriksaan Fungsi Hati & Ginjal Lengkap",
           "qty": 3,
-          "unit_price_idr": 3900000,
-          "amount_idr": 11700000
-        }
-      ],
-      "subtotal_idr": 12450000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 12450000,
-      "currency": "IDR",
-      "summary_markdown": "**Pusat Layanan Perizinan Terpadu** (`800/SK-TPB-0180/2025`) · 18 Maret 2025 · 2 item · Total: **Rp 12.450.000**"
-    },
-    "base_output": {
-      "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Pusat Layanan Perizinan Terpadu",
-      "issuer_tax_or_reg_id": "REG-TPB-44252",
-      "doc_number": "800/SK-TPB-0180/2025",
-      "doc_date": "18 Maret 2025",
-      "recipient_name": "Kepala Subbagian Umum",
-      "line_items": [
-        {
-          "description": "Anggaran Komponen Filter Industri HEPA",
-          "qty": 1,
-          "unit_price_idr": 750000,
-          "amount_idr": 750000
+          "unit_price_idr": 340000,
+          "amount_idr": 1020000
         },
         {
-          "description": "Anggaran Paket Pelatihan Operator Produksi",
-          "qty": 3,
-          "unit_price_idr": 3900000,
-          "amount_idr": 11700000
-        }
-      ],
-      "subtotal_idr": 12450000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 12450000,
-      "currency": "IDR",
-      "summary_markdown": "Pusat Layanan Perizinan Terpadu, 800/SK-TPB-0180/2025, 18 Maret 2025, Total Rp 12.450.000"
-    },
-    "base_scores": {
-      "json_valid": 1.0,
-      "doc_number_ok": 1.0,
-      "total_ok": 1.0,
-      "line_items_ok": 1.0,
-      "field_acc": 1.0,
-      "exact_record_ok": 1.0
-    },
-    "finetuned_output": {
-      "doc_type": "surat_resmi_sk_disposisi",
-      "issuer_name": "Pusat Layanan Perizinan Terpadu",
-      "issuer_tax_or_reg_id": "REG-TPB-44252",
-      "doc_number": "800/SK-TPB-0180/2025",
-      "doc_date": "18 Maret 2025",
-      "recipient_name": "Kepala Subbagian Umum",
-      "line_items": [
-        {
-          "description": "Anggaran Komponen Filter Industri HEPA",
+          "description": "Iuran Kepesertaan Jaminan Pensiun Bulanan",
           "qty": 1,
-          "unit_price_idr": 750000,
-          "amount_idr": 750000
-        },
-        {
-          "description": "Anggaran Paket Pelatihan Operator Produksi",
-          "qty": 3,
-          "unit_price_idr": 3900000,
-          "amount_idr": 11700000
+          "unit_price_idr": 180000,
+          "amount_idr": 180000
         }
       ],
-      "subtotal_idr": 12450000,
-      "tax_or_deduction_idr": 0,
-      "total_idr": 12450000,
+      "subtotal_idr": 1200000,
+      "tax_or_deduction_idr": 10000,
+      "total_idr": 1210000,
       "currency": "IDR",
-      "summary_markdown": "**Pusat Layanan Perizinan Terpadu** (`800/SK-TPB-0180/2025`) · 18 Maret 2025 · 2 item · Total: **Rp 12.450.000**"
+      "summary_markdown": "**Klinik Pratama Mitra Sehat** (`FMP/PKM/2025/11/0196`) · 15 November 2025 · 2 item · Total: **Rp 1.210.000**"
     },
     "finetuned_scores": {
       "json_valid": 1.0,

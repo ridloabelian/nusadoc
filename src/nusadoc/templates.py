@@ -13,34 +13,29 @@ DOC_GENRES: tuple[str, ...] = (
     "slip_gaji_pph21",
     "nota_retribusi_pemda",
     "surat_resmi_sk_disposisi",
+    "rekening_koran_mutasi",
+    "surat_jalan_logistik",
+    "formulir_layanan_bpjs_publik",
 )
 
 SPLIT_SPEC: dict[str, dict[str, int]] = {
-    "train": {g: 300 for g in DOC_GENRES},
-    "validation": {g: 30 for g in DOC_GENRES},
-    "test_clean_tables_idr": {
-        "faktur_pajak_ppn": 40,
-        "invoice_b2b_kwitansi": 40,
-        "slip_gaji_pph21": 40,
-    },
-    "test_stamp_skew_degraded": {g: 20 for g in DOC_GENRES},
-    "test_public_forms_sk": {
-        "nota_retribusi_pemda": 40,
-        "struk_pos_umkm": 40,
-        "surat_resmi_sk_disposisi": 40,
-    },
+    "train": {g: 200 for g in DOC_GENRES},
+    "validation": {g: 20 for g in DOC_GENRES},
+    "test_clean_tables_idr": {g: 12 for g in DOC_GENRES},
+    "test_stamp_skew_degraded": {g: 12 for g in DOC_GENRES},
+    "test_camera_perspective_shadow": {g: 12 for g in DOC_GENRES},
 }
 
 ALL_SPLITS: tuple[str, ...] = tuple(SPLIT_SPEC.keys())
 
 PROMPT_TEMPLATE = (
-    "Ekstrak seluruh data dokumen pindaian Indonesia ini ke SATU objek JSON ringkas satu baris "
+    "Ekstrak seluruh data dokumen pindaian atau foto kamera Indonesia ini ke SATU objek JSON ringkas satu baris "
     "(tanpa indentasi atau teks di luar JSON). Kunci wajib: "
-    "doc_type (salah satu dari faktur_pajak_ppn, invoice_b2b_kwitansi, struk_pos_umkm, slip_gaji_pph21, "
-    "nota_retribusi_pemda, surat_resmi_sk_disposisi), issuer_name, issuer_tax_or_reg_id, doc_number "
-    "(persis tanda titik/garis miring pada dokumen), doc_date (persis format tanggal Indonesia pada dokumen), "
+    f"doc_type (salah satu dari {', '.join(DOC_GENRES)}), "
+    "issuer_name, issuer_tax_or_reg_id, doc_number "
+    "(persis tanda titik/garis miring/strip pada dokumen), doc_date (persis format tanggal Indonesia pada dokumen), "
     "recipient_name, line_items (list objek {description, qty, unit_price_idr, amount_idr} integer IDR), "
-    "subtotal_idr (integer), tax_or_deduction_idr (integer), total_idr (integer), currency (\"IDR\"), "
+    "subtotal_idr (integer), tax_or_deduction_idr (integer non-negatif), total_idr (integer), currency (\"IDR\"), "
     "dan summary_markdown (ringkasan Markdown 1 baris singkat berisi penerbit, nomor, tanggal, dan total)."
 )
 
@@ -49,8 +44,18 @@ _PARTITIONS: dict[str, int] = {
     "validation": 1,
     "test_clean_tables_idr": 2,
     "test_stamp_skew_degraded": 3,
-    "test_public_forms_sk": 4,
+    "test_camera_perspective_shadow": 4,
 }
+
+_SPLIT_ADDR_PREFIX: dict[str, str] = {
+    "train": "A",
+    "validation": "B",
+    "test_clean_tables_idr": "C",
+    "test_stamp_skew_degraded": "D",
+    "test_camera_perspective_shadow": "E",
+}
+
+_ROMAN_MONTHS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
 # Strictly disjoint synthetic company names (zero real entities, zero split overlap)
 _COMPANIES: dict[int, list[str]] = {
@@ -100,6 +105,30 @@ _SK_ISSUERS: dict[int, list[str]] = {
     2: ["Sekretariat Komisi Pengadaan", "Balai Pengembangan UMKM Selatan", "Kantor Arsip Wilayah Timur"],
     3: ["Direktorat Tata Kelola Digital", "Balai Pengujian Kualitas Air", "Lembaga Sertifikasi Vokasi"],
     4: ["Sekretariat Dewan Transportasi", "Balai Pengawas Konstruksi", "Pusat Layanan Perizinan Terpadu"],
+}
+
+_BANK_ISSUERS: dict[int, list[str]] = {
+    0: ["Bank Nusantara Niaga Cab. Bandung", "PT Bank Sentra Artha Tbk", "BPD Syariah Lembah Hijau", "Bank Prima Dana Mandiri"],
+    1: ["Bank Samudra Raya Cab. Cirebon", "PT Bank Pelita Karya Tbk", "BPD Artha Utama Surakarta"],
+    2: ["Bank Bahari Nusantara Cab. Denpasar", "PT Bank Cakra Digital Tbk", "BPD Surya Kencana Bogor"],
+    3: ["Bank Khatulistiwa Cab. Balikpapan", "PT Bank Inti Makmur Tbk", "BPD Tirta Sejahtera Medan"],
+    4: ["Bank Sabana Niaga Cab. Palembang", "PT Bank Gemilang Utama Tbk", "BPD Baruna Jaya Padang"],
+}
+
+_LOGISTICS_ISSUERS: dict[int, list[str]] = {
+    0: ["PT Ekspedisi Lintas Nusantara", "CV Kargo Cepat Sentosa", "PT Armada Logistik Terpadu", "CV Trans Mitra Utama"],
+    1: ["PT Samudra Kargo Ekspres", "CV Laju Kirim Persada", "PT Surya Rantai Pasok"],
+    2: ["PT Bahari Logistik Mandiri", "CV Gerak Cepat Distribusi", "PT Citra Angkutan Prima"],
+    3: ["PT Mandala Kargo Timur", "CV Tunas Ekspedisi Raya", "PT Inti Distribusi Darat"],
+    4: ["PT Cahaya Kurir Barat", "CV Satria Trans Borneo", "PT Gemilang Logistik Jaya"],
+}
+
+_BPJS_PUBLIK_ISSUERS: dict[int, list[str]] = {
+    0: ["UPT Layanan Jaminan Sosial Sintetis", "RSUD Harapan Sehat Kota Utara", "Klinik Pratama Medika Sentosa", "Balai Pelayanan Kesehatan Terpadu"],
+    1: ["Kantor Layanan JKN Kab. Bukit", "RSUD Pelita Husada Surakarta", "Klinik Utama Sehat Harmoni"],
+    2: ["UPT Jaminan Publik Pelabuhan", "RSUD Dharma Bhakti Denpasar", "Klinik Pratama Bakti Nusantara"],
+    3: ["Kantor Layanan BPJS Wilayah Timur", "RSUD Bina Medika Makassar", "Klinik Kesehatan Rakyat Kencana"],
+    4: ["UPT Layanan Kesehatan Sabana", "RSUD Cendrawasih Indah Padang", "Klinik Pratama Mitra Sehat"],
 }
 
 _CITIES: dict[int, list[str]] = {
@@ -175,13 +204,121 @@ _ITEMS_PEMDA: dict[int, list[tuple[str, int]]] = {
     4: [("Retribusi Pengujian Konstruksi", 450000), ("Retribusi Izin Trayek Lokal", 300000), ("Biaya Pemeriksaan Instalasi", 190000)],
 }
 
-_SPLIT_PREFIXES = {
-    "train": "TRN",
-    "validation": "VAL",
-    "test_clean_tables_idr": "TCL",
-    "test_stamp_skew_degraded": "TDG",
-    "test_public_forms_sk": "TPB",
+_ITEMS_BANK: dict[int, list[tuple[str, int]]] = {
+    0: [
+        ("Setoran Kliring Pembayaran Faktur Mitra", 3500000),
+        ("Transfer Masuk RTGS Pelunasan Proyek", 6200000),
+        ("Pembayaran Virtual Account Pelanggan", 1450000),
+        ("Penerimaan Termin Kontrak Tahap II", 4800000),
+        ("Kredit Jasa Giro Rekening Bulanan", 420000),
+    ],
+    1: [
+        ("Transfer Masuk SKNBI Setoran Cabang", 2850000),
+        ("Pelunasan Tagihan Distributor Regional", 5100000),
+        ("Setoran Tunai Kas Operasional Harian", 1750000),
+        ("Kredit Bagi Hasil Deposito Giro", 580000),
+    ],
+    2: [
+        ("Transfer Masuk BI-FAST Pembayaran B2B", 3150000),
+        ("Penerimaan Dana Settlement Merchant", 4400000),
+        ("Setoran Kliring Tagihan Kontrak", 2600000),
+        ("Kredit Bunga Rekening Bisnis", 390000),
+    ],
+    3: [
+        ("Transfer Masuk RTGS Mitra Kawasan", 5900000),
+        ("Pembayaran Invoice via Virtual Account", 2250000),
+        ("Setoran Giro Pembayaran Logistik", 3300000),
+        ("Kredit Jasa Rekening Korporasi", 460000),
+    ],
+    4: [
+        ("Transfer Masuk Kliring Wilayah Barat", 4100000),
+        ("Pelunasan Piutang Mitra Strategis", 5450000),
+        ("Setoran Tunai Penjualan Regional", 1950000),
+        ("Kredit Imbal Hasil Giro Bulanan", 510000),
+    ],
 }
+
+_ITEMS_LOGISTIK: dict[int, list[tuple[str, int]]] = {
+    0: [
+        ("Palet Kayu Komponen Mesin Industri", 1450000),
+        ("Karton Kertas Kemasan Ekspor 40x60cm", 280000),
+        ("Drum Pelumas Hidrolik Kapasitas 200L", 1850000),
+        ("Kontainer Plastik Arsip Gudang Logistik", 195000),
+        ("Gulungan Plastik Wrapping Industri Roll", 240000),
+    ],
+    1: [
+        ("Koli Suku Cadang Kendaraan Niaga", 920000),
+        ("Karton Obat & Alat Kesehatan Steril", 1250000),
+        ("Peti Kayu Peralatan Panel Kontrol", 1650000),
+        ("Karung Bahan Baku Kemasan Pangan", 310000),
+    ],
+    2: [
+        ("Box Perangkat Elektronik Gudang Dingin", 1550000),
+        ("Koli Material Baja Ringan Konstruksi", 880000),
+        ("Karton Label Barcode & Kertas Termal", 265000),
+        ("Unit Palet Pendingin Logistik Rantai", 1750000),
+    ],
+    3: [
+        ("Peti Modul Pembangkit Tenaga Surya", 1800000),
+        ("Karung Tekstil Gulungan Bahan Pabrik", 640000),
+        ("Karton Pipa Katup & Sambungan Baja", 720000),
+        ("Box Instrumen Inspeksi Mekanik", 1120000),
+    ],
+    4: [
+        ("Koli Filter Udara HEPA Ruangan Bersih", 960000),
+        ("Peti Monitor Kerja & Stasiun Operator", 1680000),
+        ("Karton Alat Ukur Kelembaban Digital", 840000),
+        ("Palet Bahan Kemasan Plastik Industri", 450000),
+    ],
+}
+
+_ITEMS_BPJS: dict[int, list[tuple[str, int]]] = {
+    0: [
+        ("Iuran Kepesertaan JKN Segmen PBPU Kelas I", 150000),
+        ("Layanan Rawat Jalan Poli Spesialis Terpadu", 220000),
+        ("Pemeriksaan Laboratorium Darah Lengkap", 185000),
+        ("Biaya Penerbitan Kartu Kepesertaan Aktif", 45000),
+        ("Konsultasi Medis & Paket Obat Dasar", 125000),
+    ],
+    1: [
+        ("Iuran Jaminan Kesehatan Pekerja Non-Upah", 100000),
+        ("Tindakan Rehabilitasi Medik Berkala", 275000),
+        ("Pemeriksaan Radiologi Rontgen Toraks", 240000),
+        ("Layanan Administrasi Rujukan Berjenjang", 50000),
+    ],
+    2: [
+        ("Iuran Kepesertaan JKN Segmen Kelas II", 100000),
+        ("Layanan Pemeriksaan Kesehatan Ibu & Anak", 195000),
+        ("Paket Pemeriksaan Kimia Klinik Lengkap", 310000),
+        ("Biaya Legalisasi Surat Keterangan Sehat", 40000),
+    ],
+    3: [
+        ("Iuran Jaminan Sosial Ketenagakerjaan JKK", 168000),
+        ("Pelayanan Poli Gigi & Perawatan Dasar", 210000),
+        ("Pemeriksaan Elektrokardiogram Diagnostik", 260000),
+        ("Biaya Verifikasi Berkas Klaim Layanan", 55000),
+    ],
+    4: [
+        ("Iuran Kepesertaan Jaminan Pensiun Bulanan", 180000),
+        ("Layanan Terapi Rawat Jalan Terjadwal", 230000),
+        ("Pemeriksaan Fungsi Hati & Ginjal Lengkap", 340000),
+        ("Biaya Pendaftaran Ulang Kepesertaan", 35000),
+    ],
+}
+
+_INV_BRANCH_CODES: dict[int, list[str]] = {
+    0: ["JKT", "BDG"],
+    1: ["SBY", "SLO"],
+    2: ["TGR", "DPS"],
+    3: ["BPN", "MKS"],
+    4: ["PLG", "PDG"],
+}
+
+_PEMDA_DOC_CODES = {0: "PEMDA", 1: "BKD", 2: "BAPENDA", 3: "DINAS", 4: "UPTD"}
+_SK_PREFIXES = {0: "800", 1: "810", 2: "820", 3: "840", 4: "850"}
+_SLIP_DEPT_CODES = {0: "HRD", 1: "SDM", 2: "PAY", 3: "FIN", 4: "KEU"}
+_LOG_CODES = {0: "LOG", 1: "EXP", 2: "KRG", 3: "DST", 4: "ARM"}
+_BPJS_CODES = {0: "JKN", 1: "KIS", 2: "BPJ", 3: "YAN", 4: "PKM"}
 
 
 def format_idr(amount: int, prefix: str = "Rp ", with_dash: bool = False) -> str:
@@ -208,7 +345,7 @@ def sample_structured_record(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Build one clean-room structured ground-truth JSON record + auxiliary visual layout metadata."""
     part = _PARTITIONS[split]
-    tag = _SPLIT_PREFIXES[split]
+    addr_tag = _SPLIT_ADDR_PREFIX[split]
     city = rng.choice(_CITIES[part])
     day = rng.randint(1, 28)
     month_idx = rng.randint(1, 12)
@@ -216,13 +353,15 @@ def sample_structured_record(
 
     # Synthetic 99-prefixed tax / registration ID partitioned strictly by split index
     npwp = f"99.{part}{rng.randint(10, 99):02d}.{rng.randint(100, 999):03d}.{sample_idx % 9}-0{part}{rng.randint(1, 9)}.000"
-    reg_id = f"REG-{tag}-{part}{rng.randint(1000, 9999)}"
+    reg_id = f"REG-{part + 1:02d}-{rng.randint(10000, 99999)}"
     recipient = rng.choice(_RECIPIENTS[part])
-    address = f"Jl. Sintetis {tag}-{rng.randint(10, 199)} No. {rng.randint(1, 88)}, {city}"
+    address = f"Jl. Nusantara {addr_tag}-{rng.randint(10, 199)} No. {rng.randint(1, 88)}, {city}"
 
     line_items: list[dict[str, Any]] = []
     tax_or_deduction = 0
     tax_label = "PPN (11%)"
+    is_deduction = False
+    extra_meta: dict[str, Any] = {}
 
     if genre in ("faktur_pajak_ppn", "invoice_b2b_kwitansi"):
         issuer = rng.choice(_COMPANIES[part])
@@ -235,11 +374,14 @@ def sample_structured_record(
         tax_or_deduction = (subtotal * 11) // 100
         total = subtotal + tax_or_deduction
         if genre == "faktur_pajak_ppn":
-            doc_number = f"010.{tag}-{part}{month_idx:02d}.{sample_idx + 1000:07d}"
-            tax_or_reg = npwp
+            tx_code = rng.choice(["010", "020", "030", "040"])
+            branch = f"{part * 10 + rng.randint(1, 9):03d}"
+            serial = 120000 + part * 200000 + sample_idx * 13 + rng.randint(0, 11)
+            doc_number = f"{tx_code}.{branch}-25.{serial:08d}"
         else:
-            doc_number = f"INV/{tag}/2025/{sample_idx + 100:04d}"
-            tax_or_reg = npwp
+            inv_code = rng.choice(_INV_BRANCH_CODES[part])
+            doc_number = f"INV/{inv_code}/2025/{1000 + part * 2000 + sample_idx:04d}"
+        tax_or_reg = npwp
     elif genre == "struk_pos_umkm":
         issuer = rng.choice(_UMKM_SHOPS[part])
         pool = rng.sample(_ITEMS_POS[part], k=rng.randint(3, min(4, len(_ITEMS_POS[part]))))
@@ -252,7 +394,7 @@ def sample_structured_record(
         tax_or_deduction = (subtotal * 10) // 100 if apply_pb1 else 0
         tax_label = "PB1 Resto (10%)" if apply_pb1 else "Pajak (0%)"
         total = subtotal + tax_or_deduction
-        doc_number = f"STR-{tag}-{month_idx:02d}{sample_idx + 100:05d}"
+        doc_number = f"POS/{part + 1:02d}/{month_idx:02d}25/{1000 + part * 2000 + sample_idx:04d}"
         tax_or_reg = reg_id
     elif genre == "slip_gaji_pph21":
         issuer = rng.choice(_COMPANIES[part])
@@ -269,8 +411,9 @@ def sample_structured_record(
         subtotal = sum(x["amount_idr"] for x in line_items)
         tax_or_deduction = (subtotal * 5) // 100
         tax_label = "Potongan PPh 21 & BPJS"
+        is_deduction = True
         total = subtotal - tax_or_deduction
-        doc_number = f"SLP/{tag}/2025/{month_idx:02d}/{sample_idx + 100:04d}"
+        doc_number = f"SLP/{_SLIP_DEPT_CODES[part]}/2025/{month_idx:02d}/{1000 + part * 2000 + sample_idx:04d}"
         tax_or_reg = npwp
     elif genre == "nota_retribusi_pemda":
         issuer = rng.choice(_PEMDA_UNITS[part])
@@ -283,9 +426,9 @@ def sample_structured_record(
         tax_or_deduction = rng.choice([0, 10000, 25000])
         tax_label = "Biaya Administrasi SKRD"
         total = subtotal + tax_or_deduction
-        doc_number = f"SKRD/{tag}/{sample_idx + 100:04d}/2025"
+        doc_number = f"SKRD/{_PEMDA_DOC_CODES[part]}/{1000 + part * 2000 + sample_idx:04d}/2025"
         tax_or_reg = reg_id
-    else:  # surat_resmi_sk_disposisi
+    elif genre == "surat_resmi_sk_disposisi":
         issuer = rng.choice(_SK_ISSUERS[part])
         pool = rng.sample(_ITEMS_B2B[part], k=2)
         for desc, price in pool:
@@ -296,8 +439,53 @@ def sample_structured_record(
         tax_or_deduction = 0
         tax_label = "Potongan / Pajak Anggaran"
         total = subtotal
-        doc_number = f"800/SK-{tag}-{sample_idx + 100:04d}/2025"
+        doc_number = f"{_SK_PREFIXES[part]}/SK-{1000 + part * 2000 + sample_idx:04d}/{_ROMAN_MONTHS[month_idx - 1]}/2025"
         tax_or_reg = reg_id
+    elif genre == "rekening_koran_mutasi":
+        issuer = rng.choice(_BANK_ISSUERS[part])
+        pool = rng.sample(_ITEMS_BANK[part], k=rng.randint(3, min(4, len(_ITEMS_BANK[part]))))
+        for desc, price in pool:
+            qty = rng.randint(1, 2)
+            amt = qty * price
+            line_items.append({"description": desc, "qty": qty, "unit_price_idr": price, "amount_idr": amt})
+        subtotal = sum(x["amount_idr"] for x in line_items)
+        tax_or_deduction = rng.choice([15000, 25000, 35000])
+        tax_label = "Biaya Admin & Pajak Giro"
+        is_deduction = True
+        total = subtotal - tax_or_deduction
+        doc_number = f"MUT/2025/{month_idx:02d}/{10000 + part * 15000 + sample_idx:05d}"
+        tax_or_reg = npwp
+        extra_meta["period_label"] = f"{_MONTHS_ID[month_idx - 1]} 2025"
+        extra_meta["account_mask"] = f"****-{part + 1}{rng.randint(100, 999)}"
+    elif genre == "surat_jalan_logistik":
+        issuer = rng.choice(_LOGISTICS_ISSUERS[part])
+        pool = rng.sample(_ITEMS_LOGISTIK[part], k=rng.randint(2, min(4, len(_ITEMS_LOGISTIK[part]))))
+        for desc, price in pool:
+            qty = rng.randint(2, 10)
+            amt = qty * price
+            line_items.append({"description": desc, "qty": qty, "unit_price_idr": price, "amount_idr": amt})
+        subtotal = sum(x["amount_idr"] for x in line_items)
+        tax_or_deduction = rng.choice([0, 50000, 100000, 150000])
+        tax_label = "Asuransi & Bongkar Muat"
+        total = subtotal + tax_or_deduction
+        doc_number = f"SJ/{_LOG_CODES[part]}-2025/{100 + sample_idx:04d}"
+        tax_or_reg = npwp
+        extra_meta["fleet"] = rng.choice(["Truk Box CDE", "Wingbox 40ft", "Armada Fuso Cargo"])
+        extra_meta["route"] = f"Hub {city} -> Tujuan"
+    else:  # formulir_layanan_bpjs_publik
+        issuer = rng.choice(_BPJS_PUBLIK_ISSUERS[part])
+        pool = rng.sample(_ITEMS_BPJS[part], k=rng.randint(2, min(4, len(_ITEMS_BPJS[part]))))
+        for desc, price in pool:
+            qty = rng.randint(1, 3)
+            amt = qty * price
+            line_items.append({"description": desc, "qty": qty, "unit_price_idr": price, "amount_idr": amt})
+        subtotal = sum(x["amount_idr"] for x in line_items)
+        tax_or_deduction = rng.choice([0, 10000, 15000])
+        tax_label = "Biaya Administrasi Layanan"
+        total = subtotal + tax_or_deduction
+        doc_number = f"FMP/{_BPJS_CODES[part]}/2025/{month_idx:02d}/{100 + sample_idx:04d}"
+        tax_or_reg = reg_id
+        extra_meta["service_tier"] = rng.choice(["PBPU / Mandiri", "PPU Badan Usaha", "Layanan Faskes Terpadu"])
 
     record: dict[str, Any] = {
         "doc_type": genre,
@@ -319,7 +507,8 @@ def sample_structured_record(
         "city": city,
         "tax_label": tax_label,
         "signatory": rng.choice(["Ahmad Fauzi, S.E.", "Siti Aminah, M.Ak.", "Teguh Prasetyo", "Rina Kusuma"]),
-        "is_deduction": genre == "slip_gaji_pph21",
+        "is_deduction": is_deduction,
         "json_text": json.dumps(record, ensure_ascii=False),
+        **extra_meta,
     }
     return record, meta

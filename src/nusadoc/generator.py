@@ -46,6 +46,7 @@ class _Fonts:
         self.body = _pick_font(_FONT_REG_CANDIDATES, 15)
         self.bold = _pick_font(_FONT_BOLD_CANDIDATES, 15)
         self.small = _pick_font(_FONT_REG_CANDIDATES, 13)
+        self.small_bold = _pick_font(_FONT_BOLD_CANDIDATES, 12)
         self.mono = _pick_font(_FONT_MONO_CANDIDATES, 16)
         self.mono_bold = _pick_font(_FONT_BOLD_CANDIDATES, 17)
 
@@ -62,6 +63,16 @@ def _draw_qr_placeholder(draw: ImageDraw.ImageDraw, x: int, y: int, size: int, s
                 py = y + 3 + r * cell
                 if px + cell < x + size - 2 and py + cell < y + size - 2:
                     draw.rectangle((px, py, px + cell - 1, py + cell - 1), fill=(25, 25, 25))
+
+
+def _fit_font(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    max_width: float,
+    primary: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fallback: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    return primary if draw.textlength(text, font=primary) <= max_width else fallback
 
 
 def _render_thermal_receipt(
@@ -152,13 +163,18 @@ def _render_a4_document(
     draw = ImageDraw.Draw(img)
     ink = (24, 28, 36)
     muted = (82, 90, 104)
+    doc_type = record["doc_type"]
+
     accent = {
         "faktur_pajak_ppn": (20, 74, 138),
         "invoice_b2b_kwitansi": (17, 94, 89),
         "slip_gaji_pph21": (55, 48, 163),
         "nota_retribusi_pemda": (124, 45, 18),
         "surat_resmi_sk_disposisi": (30, 41, 59),
-    }[record["doc_type"]]
+        "rekening_koran_mutasi": (15, 62, 118),
+        "surat_jalan_logistik": (154, 52, 18),
+        "formulir_layanan_bpjs_publik": (6, 95, 70),
+    }[doc_type]
 
     title_map = {
         "faktur_pajak_ppn": "FAKTUR PAJAK ELEKTRONIK (PPN)",
@@ -166,39 +182,103 @@ def _render_a4_document(
         "slip_gaji_pph21": "SLIP GAJI KARYAWAN & PPh 21",
         "nota_retribusi_pemda": "SURAT KETETAPAN RETRIBUSI DAERAH (SKRD)",
         "surat_resmi_sk_disposisi": "SURAT KEPUTUSAN ANGGARAN / DISPOSISI",
+        "rekening_koran_mutasi": "REKENING KORAN & MUTASI TRANSAKSI",
+        "surat_jalan_logistik": "SURAT JALAN PENGIRIMAN LOGISTIK",
+        "formulir_layanan_bpjs_publik": "FORMULIR LAYANAN JAMINAN SOSIAL / BPJS",
+    }
+
+    badge_map = {
+        "faktur_pajak_ppn": "e-FAKTUR PPN",
+        "invoice_b2b_kwitansi": "INVOICE B2B",
+        "slip_gaji_pph21": "PAYROLL PPh 21",
+        "nota_retribusi_pemda": "SKRD PEMDA",
+        "surat_resmi_sk_disposisi": "SK ANGGARAN",
+        "rekening_koran_mutasi": "MUTASI KREDIT",
+        "surat_jalan_logistik": "DO / LOGISTIK",
+        "formulir_layanan_bpjs_publik": "LAYANAN JKN / BPJS",
     }
 
     margin = 44
-    # Header bar
+    # Header bar + genre badge pill
     draw.rectangle((margin, 38, w - margin, 114), fill=accent)
-    doc_title = title_map[record["doc_type"]]
-    draw.text((margin + 18, 52), doc_title, fill=(255, 255, 255), font=fonts.title)
-    draw.text((margin + 18, 84), f"Nomor Dokumen: {record['doc_number']}", fill=(226, 232, 240), font=fonts.small)
+    doc_title = title_map[doc_type]
+    title_fnt = _fit_font(draw, doc_title, w - 2 * margin - 36, fonts.title, fonts.h2)
+    draw.text((margin + 18, 48), doc_title, fill=(255, 255, 255), font=title_fnt)
+    draw.text((margin + 18, 82), f"Nomor Dokumen: {record['doc_number']}", fill=(226, 232, 240), font=fonts.small)
+
+    badge_txt = badge_map[doc_type]
+    bw = draw.textlength(badge_txt, font=fonts.small_bold) + 20
+    bx2 = w - margin - 14
+    bx1 = bx2 - bw
+    badge_bg = tuple(min(255, c + 34) for c in accent)
+    draw.rounded_rectangle((bx1, 77, bx2, 103), radius=6, fill=badge_bg, outline=(226, 232, 240), width=1)
+    draw.text((bx1 + 10, 83), badge_txt, fill=(255, 255, 255), font=fonts.small_bold)
 
     # Issuer & Recipient two-column block
+    party_labels = {
+        "rekening_koran_mutasi": ("BANK PENERBIT / CABANG:", "PEMILIK REKENING:"),
+        "surat_jalan_logistik": ("EKSPEDISI / PENGIRIM:", "TUJUAN / PENERIMA BARANG:"),
+        "formulir_layanan_bpjs_publik": ("FASILITAS / UNIT LAYANAN:", "PESERTA / PEMOHON:"),
+    }
+    issuer_lbl, recip_lbl = party_labels.get(doc_type, ("PENERBIT / INSTANSI:", "KEPADA / PENERIMA:"))
+
     y = 136
     draw.rectangle((margin, y, w - margin, y + 118), outline=(203, 213, 225), width=1, fill=(248, 250, 252))
-    draw.text((margin + 14, y + 12), "PENERBIT / INSTANSI:", fill=muted, font=fonts.small)
-    draw.text((margin + 14, y + 32), record["issuer_name"], fill=ink, font=fonts.h2)
+    col2 = w // 2 + 12
+    left_w = col2 - 24 - (margin + 14)
+    right_w = (w - margin - 12) - col2
+
+    draw.text((margin + 14, y + 12), issuer_lbl, fill=muted, font=fonts.small)
+    iss_fnt = _fit_font(draw, record["issuer_name"], left_w, fonts.h2, fonts.bold)
+    draw.text((margin + 14, y + 33), record["issuer_name"], fill=ink, font=iss_fnt)
     draw.text((margin + 14, y + 58), f"ID/NPWP: {record['issuer_tax_or_reg_id']}", fill=ink, font=fonts.body)
     draw.text((margin + 14, y + 82), textwrap.shorten(meta["address"], width=42, placeholder="..."), fill=muted, font=fonts.small)
 
-    col2 = w // 2 + 12
     draw.line([(col2 - 12, y + 10), (col2 - 12, y + 108)], fill=(203, 213, 225), width=1)
-    draw.text((col2, y + 12), "KEPADA / PENERIMA:", fill=muted, font=fonts.small)
-    draw.text((col2, y + 32), record["recipient_name"], fill=ink, font=fonts.h2)
+    draw.text((col2, y + 12), recip_lbl, fill=muted, font=fonts.small)
+    rec_fnt = _fit_font(draw, record["recipient_name"], right_w, fonts.h2, fonts.bold)
+    draw.text((col2, y + 33), record["recipient_name"], fill=ink, font=rec_fnt)
     draw.text((col2, y + 58), f"Tanggal: {record['doc_date']}", fill=ink, font=fonts.body)
-    draw.text((col2, y + 82), f"Mata Uang: IDR (Rupiah)", fill=muted, font=fonts.small)
+    draw.text((col2, y + 82), "Mata Uang: IDR (Rupiah)", fill=muted, font=fonts.small)
 
-    # Table header
-    y = 282
+    # Authentic genre metadata strip for new v2 genres
+    if doc_type in ("rekening_koran_mutasi", "surat_jalan_logistik", "formulir_layanan_bpjs_publik"):
+        ribbon_y = 260
+        ribbon_bg = tuple(min(255, int(238 + (c / 255.0) * 14)) for c in accent)
+        draw.rectangle((margin, ribbon_y, w - margin, ribbon_y + 24), fill=ribbon_bg, outline=(203, 213, 225), width=1)
+        if doc_type == "rekening_koran_mutasi":
+            ribbon_txt = (
+                f"Periode Mutasi: {meta.get('period_label', record['doc_date'])}  |  "
+                f"Rekening: {meta.get('account_mask', '****-101')}  |  Status: TERVERIFIKASI"
+            )
+        elif doc_type == "surat_jalan_logistik":
+            ribbon_txt = (
+                f"Armada: {meta.get('fleet', 'Truk Box CDE')}  |  "
+                f"Rute: {meta.get('route', meta['city'])}  |  Dokumen Resmi Pengiriman"
+            )
+        else:
+            ribbon_txt = (
+                f"Segmen: {meta.get('service_tier', 'PBPU / Mandiri')}  |  "
+                "Kanal: Layanan Terpadu JKN  |  Status: AKTIF"
+            )
+        draw.text((margin + 12, ribbon_y + 5), ribbon_txt, fill=accent, font=fonts.small_bold)
+
+    # Table header with widened description column (col_qty = margin + 390)
+    y = 292
     col_desc = margin + 12
-    col_qty = margin + 350
-    col_unit = margin + 440
+    col_qty = margin + 390
+    col_unit = margin + 444
     col_amt = w - margin - 12
 
+    desc_hdr_map = {
+        "rekening_koran_mutasi": "Uraian Transaksi / Mutasi Kredit",
+        "surat_jalan_logistik": "Nama Muatan / Rincian Kargo",
+        "formulir_layanan_bpjs_publik": "Jenis Layanan / Iuran Kepesertaan",
+    }
+    desc_hdr = desc_hdr_map.get(doc_type, "Uraian / Komponen")
+
     draw.rectangle((margin, y, w - margin, y + 34), fill=(226, 232, 240), outline=(148, 163, 184), width=1)
-    draw.text((col_desc, y + 8), "Uraian / Komponen", fill=ink, font=fonts.bold)
+    draw.text((col_desc, y + 8), desc_hdr, fill=ink, font=fonts.bold)
     draw.text((col_qty, y + 8), "Qty", fill=ink, font=fonts.bold)
     draw.text((col_unit, y + 8), "Harga Satuan", fill=ink, font=fonts.bold)
     lbl_amt = "Jumlah (IDR)"
@@ -211,7 +291,7 @@ def _render_a4_document(
         bg = (255, 255, 255) if idx % 2 == 0 else (248, 250, 252)
         draw.rectangle((margin, y, w - margin, y + row_h), fill=bg, outline=(203, 213, 225), width=1)
 
-        desc_lines = textwrap.wrap(item["description"], width=40)[:2]
+        desc_lines = textwrap.wrap(item["description"], width=48)[:2]
         dy = y + 7 if len(desc_lines) > 1 else y + 14
         for dl in desc_lines:
             draw.text((col_desc, dy), dl, fill=ink, font=fonts.small if len(desc_lines) > 1 else fonts.body)
@@ -230,11 +310,18 @@ def _render_a4_document(
     box_x2 = w - margin
     draw.rectangle((box_x1, y, box_x2, y + 124), outline=(148, 163, 184), width=1, fill=(248, 250, 252))
 
+    summary_labels = {
+        "rekening_koran_mutasi": ("Total Mutasi Kredit", "SALDO BERSIH MUTASI"),
+        "surat_jalan_logistik": ("Subtotal Nilai Muatan", "TOTAL NILAI PENGIRIMAN"),
+        "formulir_layanan_bpjs_publik": ("Subtotal Tagihan Layanan", "TOTAL PEMBAYARAN"),
+    }
+    sub_lbl, tot_lbl = summary_labels.get(doc_type, ("Subtotal Bruto", "TOTAL AKHIR"))
+
     prefix_tax = "-" if meta["is_deduction"] else ""
     summary_rows = [
-        ("Subtotal Bruto", format_idr(record["subtotal_idr"], with_dash=with_dash), False),
+        (sub_lbl, format_idr(record["subtotal_idr"], with_dash=with_dash), False),
         (meta["tax_label"], f"{prefix_tax}{format_idr(record['tax_or_deduction_idr'])}", False),
-        ("TOTAL AKHIR", format_idr(record["total_idr"], with_dash=with_dash), True),
+        (tot_lbl, format_idr(record["total_idr"], with_dash=with_dash), True),
     ]
     sy = y + 14
     for lbl, val, is_tot in summary_rows:
@@ -250,15 +337,23 @@ def _render_a4_document(
     foot_y = 780
     _draw_qr_placeholder(draw, margin, foot_y, 92, seed=seed)
     draw.text((margin + 108, foot_y + 12), "Verifikasi Dokumen Digital (Sintetis)", fill=ink, font=fonts.bold)
-    draw.text((margin + 108, foot_y + 36), f"Kode Hash: {seed % 1000000:06d}-{record['doc_type'][:4].upper()}", fill=muted, font=fonts.small)
+    draw.text((margin + 108, foot_y + 36), f"Kode Hash: {seed % 1000000:06d}-{doc_type[:4].upper()}", fill=muted, font=fonts.small)
+
+    stamp_box_map = {
+        "rekening_koran_mutasi": "VALIDASI BANK",
+        "surat_jalan_logistik": "SERAH TERIMA",
+        "formulir_layanan_bpjs_publik": "OTORISASI JKN",
+    }
+    stamp_box_lbl = stamp_box_map.get(doc_type, "MATERAI")
 
     sig_x = w - margin - 220
     draw.text((sig_x, foot_y), f"{meta['city']}, {record['doc_date']}", fill=ink, font=fonts.small)
-    draw.rectangle((sig_x, foot_y + 24, sig_x + 92, foot_y + 62), outline=(148, 163, 184), width=1)
-    draw.text((sig_x + 12, foot_y + 36), "MATERAI", fill=muted, font=fonts.small)
+    box_w = max(92, int(draw.textlength(stamp_box_lbl, font=fonts.small) + 24))
+    draw.rectangle((sig_x, foot_y + 24, sig_x + box_w, foot_y + 62), outline=(148, 163, 184), width=1)
+    draw.text((sig_x + 12, foot_y + 36), stamp_box_lbl, fill=muted, font=fonts.small)
     draw.text((sig_x, foot_y + 76), meta["signatory"], fill=ink, font=fonts.bold)
     draw.line([(margin, 948), (w - margin, 948)], fill=(203, 213, 225), width=1)
-    draw.text((margin, 960), "Dokumen sintetis clean-room untuk benchmark NusaDoc OCR Indonesia (bebas PII nyata).", fill=muted, font=fonts.small)
+    draw.text((margin, 960), "Dokumen sintetis clean-room untuk benchmark NusaDoc v2.0 OCR Indonesia (bebas PII nyata).", fill=muted, font=fonts.small)
     return img
 
 
