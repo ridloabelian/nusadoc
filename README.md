@@ -47,9 +47,19 @@ Sorotan per genre (`n = 36` / genre):
 
 ---
 
+## Uji Lokal & Pemaketan
+
+```bash
+pip install -e ".[dev]"
+python -m compileall -q src scripts tests
+pytest -v
+```
+
+---
+
 ## Lisensi & Ekosistem Terkait
 
 Seluruh kode, dataset `nusadoc-v2-bench`, dan bobot adapter LoRA dirilis di bawah lisensi **Apache-2.0**.
 
-- **Unified SDK & Pipeline:** [github.com/ridloabelian/nusastack](https://github.com/ridloabelian/nusastack) · [nusastack-playground](https://huggingface.co/spaces/ridloabelian/nusastack-playground)
+- **Unified SDK & Pipeline:** [github.com/ridloabelian/nusastack](https://github.com/ridloabelian/nusastack) · [github.com/ridloabelian/nusastack-starter-kit](https://github.com/ridloabelian/nusastack-starter-kit) · [nusastack-playground](https://huggingface.co/spaces/ridloabelian/nusastack-playground)
 - **Ecosystem Hub:** [ridloabelian/ecosystem-hub](https://huggingface.co/spaces/ridloabelian/ecosystem-hub)

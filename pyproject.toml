@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,10 +12,30 @@ requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
+keywords = ["indonesian-ocr", "document-ai", "vlm", "qwen3-vl", "nusastack", "synthetic-documents"]
 dependencies = [
     "pillow>=10.0",
     "numpy>=1.24",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+train = [
+    "torch>=2.4",
+    "transformers>=4.57",
+    "peft>=0.14",
+    "accelerate>=0.34",
+    "datasets>=2.18",
+]
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusadoc"
+Repository = "https://github.com/ridloabelian/nusadoc"
+Issues = "https://github.com/ridloabelian/nusadoc/issues"
+Dataset = "https://huggingface.co/datasets/ridloabelian/nusadoc-v2-bench"
+Model = "https://huggingface.co/ridloabelian/nusadoc-v2-qwen3-vl-4b-lora"
 
 [tool.setuptools.packages.find]
 where = ["src"]
