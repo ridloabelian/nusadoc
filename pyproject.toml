@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nusadoc"
-version = "2.0.0"
-description = "NusaDoc v2.0: Indonesian Frontier Scanned & Camera-Captured Document OCR + Structured Extractor (Qwen3-VL-4B LoRA + NusaDoc-Bench)"
+version = "3.0.0"
+description = "NusaDoc v3.0: Indonesian 12-Genre Frontier Document, Handwriting, Lab & BPS Infographic OCR Extractor (Qwen3-VL-8B LoRA + Multimodal GGUF)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
-keywords = ["indonesian-ocr", "document-ai", "vlm", "qwen3-vl", "nusastack", "synthetic-documents"]
+keywords = ["indonesian-ocr", "document-ai", "vlm", "qwen3-vl", "nusastack", "synthetic-documents", "gguf"]
 dependencies = [
     "pillow>=10.0",
     "numpy>=1.24",
@@ -34,8 +34,12 @@ train = [
 Homepage = "https://github.com/ridloabelian/nusadoc"
 Repository = "https://github.com/ridloabelian/nusadoc"
 Issues = "https://github.com/ridloabelian/nusadoc/issues"
-Dataset = "https://huggingface.co/datasets/ridloabelian/nusadoc-v2-bench"
-Model = "https://huggingface.co/ridloabelian/nusadoc-v2-qwen3-vl-4b-lora"
+Dataset = "https://huggingface.co/datasets/ridloabelian/nusadoc-v3-bench"
+Model = "https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-lora"
+GGUF = "https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]

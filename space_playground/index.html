@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NusaDoc v2.0 — Indonesian Document OCR &amp; Structured Extractor Showcase</title>
+  <title>NusaDoc v3.0 — Indonesian 12-Genre Document, Handwriting, Lab &amp; Chart Extractor</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container">
     <header class="hero">
       <div class="badges">
-        <span class="badge">NusaStack Quartet · NusaDoc v2.0</span>
-        <span class="badge">Qwen3-VL-4B-Instruct LoRA (r=32, 2 Epoch)</span>
-        <span class="badge">9 Genre &amp; 3D Camera Perspective Benchmark</span>
+        <span class="badge">NusaStack · NusaDoc v3.0</span>
+        <span class="badge">Qwen3-VL-8B-Instruct bf16 LoRA (r=32, 2 Epoch)</span>
+        <span class="badge">12 Genre · Handwriting + Lab + BPS Charts</span>
+        <span class="badge">Multimodal GGUF (Q4_K_M + mmproj F16)</span>
         <span class="badge">Apache-2.0 Open Weights</span>
       </div>
-      <h1>NusaDoc v2.0 — Ekstraktor Dokumen Pindaian &amp; Kamera Bahasa Indonesia</h1>
+      <h1>NusaDoc v3.0 — Ekstraktor 12 Genre Dokumen, Tulisan Tangan, Lab &amp; Infografis Indonesia</h1>
       <p>
-        Perbandingan head-to-head pada set uji tak-terlihat (<code>n = 324</code> dokumen lintas <strong>9 genre</strong> &amp; <strong>3 kondisi uji</strong>: Clean Tables IDR, Stamp/Skew Scanner, dan 3D Smartphone Camera Perspective &amp; Shadow) antara <strong>Untuned Base Qwen3-VL-4B-Instruct</strong> dan <strong>Fine-Tuned NusaDoc v2.0 LoRA</strong>.
+        Perbandingan head-to-head pada set uji tak-terlihat (<code>n = 432</code> dokumen lintas <strong>12 genre visual</strong> &amp; <strong>3 kondisi uji</strong>: Clean, Stamp/Skew Scanner, dan 3D Smartphone Camera Perspective &amp; Shadow) antara <strong>Untuned Base Qwen/Qwen3-VL-8B-Instruct</strong> dan <strong>Fine-Tuned NusaDoc v3.0 LoRA</strong>.
       </p>
       <div class="links">
-        <a href="https://huggingface.co/ridloabelian/nusadoc-v2-qwen3-vl-4b-lora" target="_blank" rel="noopener">Adapter LoRA v2.0</a>
-        <a href="https://huggingface.co/datasets/ridloabelian/nusadoc-v2-bench" target="_blank" rel="noopener">Dataset nusadoc-v2-bench</a>
-        <a href="https://github.com/ridloabelian/nusadoc" target="_blank" rel="noopener">GitHub NusaDoc</a>
+        <a href="https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-lora" target="_blank" rel="noopener">LoRA v3.0 (8B)</a>
+        <a href="https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf" target="_blank" rel="noopener">Multimodal GGUF (Q4_K_M + mmproj)</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusadoc-v3-bench" target="_blank" rel="noopener">Dataset nusadoc-v3-bench</a>
+        <a href="https://github.com/ridloabelian/nusadoc" target="_blank" rel="noopener">GitHub NusaDoc (v3.0.0)</a>
         <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">NusaStack Unified WASM</a>
         <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">Ecosystem Hub</a>
       </div>
     </header>
 
     <section class="card">
-      <h2>Pilih Split Uji, 9 Genre &amp; Mode Tampilan</h2>
+      <h2>Pilih Kondisi Uji, 12 Genre &amp; Mode Tampilan</h2>
       <div id="split-filter" class="pill-strip"></div>
       <div id="genre-filter" class="pill-strip"></div>
       <div id="sample-pills" class="pill-strip"></div>
@@ -41,7 +43,7 @@
 
       <div class="viewer-grid">
         <div class="doc-frame">
-          <img id="doc-image" alt="Sampel pindaian atau foto dokumen NusaDoc" />
+          <img id="doc-image" alt="Sampel dokumen, tulisan tangan, hasil lab, atau infografis NusaDoc v3.0" />
           <div id="doc-meta" class="doc-meta"></div>
         </div>
 
@@ -52,12 +54,12 @@
             <pre id="gt-view" class="code-out"></pre>
           </div>
           <div class="col-box">
-            <h3><span>Untuned Base (Qwen3-VL-4B)</span></h3>
+            <h3><span>Untuned Base (Qwen3-VL-8B)</span></h3>
             <div id="base-badges" class="score-row"></div>
             <pre id="base-view" class="code-out"></pre>
           </div>
           <div class="col-box">
-            <h3><span>Fine-Tuned NusaDoc LoRA</span></h3>
+            <h3><span>Fine-Tuned NusaDoc v3.0</span></h3>
             <div id="ft-badges" class="score-row"></div>
             <pre id="ft-view" class="code-out"></pre>
           </div>
@@ -66,33 +68,51 @@
     </section>
 
     <section class="card">
-      <h2 id="overall-heading">Skor Keseluruhan Test Suite (324 Dokumen Unseen · Base vs NusaDoc v2.0 LoRA)</h2>
+      <h2 id="overall-heading">Skor Keseluruhan Test Suite (432 Dokumen Unseen · Base vs NusaDoc v3.0 LoRA)</h2>
       <table class="metrics">
         <thead>
-          <tr><th>Metrik</th><th>Untuned Base</th><th>NusaDoc LoRA</th><th>Delta</th></tr>
+          <tr><th>Metrik</th><th>Untuned Base</th><th>NusaDoc v3.0</th><th>Delta</th></tr>
         </thead>
         <tbody id="bench-overall-table"></tbody>
       </table>
     </section>
 
     <section class="card">
-      <h2>Rincian Per Split Uji (Clean Tables vs Stamp/Skew vs 3D Camera Perspective)</h2>
+      <h2>Perbandingan Generasi: NusaDoc v2.0 vs NusaDoc v3.0</h2>
       <table class="metrics">
         <thead>
-          <tr><th>Split Uji / Kohort</th><th>Sampel</th><th>Base Field Acc</th><th>NusaDoc Field Acc</th><th>Base Exact</th><th>NusaDoc Exact</th></tr>
+          <tr><th>Aspek / Benchmark</th><th>NusaDoc v2.0</th><th>NusaDoc v3.0</th></tr>
+        </thead>
+        <tbody id="v2-vs-v3-table"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Rincian Per Kondisi Uji &amp; Kohort (Shared-9 vs New-3)</h2>
+      <table class="metrics">
+        <thead>
+          <tr><th>Split Uji / Kohort</th><th>Sampel</th><th>Base Field Acc</th><th>NusaDoc v3 Field Acc</th><th>Base Exact</th><th>NusaDoc v3 Exact</th></tr>
         </thead>
         <tbody id="bench-split-table"></tbody>
       </table>
     </section>
 
     <section class="card">
-      <h2>Rincian Per 9 Genre Dokumen Indonesia</h2>
+      <h2>Rincian Per 12 Genre Visual Indonesia</h2>
       <table class="metrics">
         <thead>
-          <tr><th>Genre</th><th>Sampel</th><th>Base Total IDR Acc</th><th>NusaDoc Total IDR Acc</th><th>Base Exact</th><th>NusaDoc Exact</th></tr>
+          <tr><th>Genre</th><th>Sampel</th><th>Base Summary/Total</th><th>NusaDoc v3 Summary/Total</th><th>Base Line Items</th><th>NusaDoc v3 Line Items</th><th>Base Exact</th><th>NusaDoc v3 Exact</th></tr>
         </thead>
         <tbody id="bench-genre-table"></tbody>
       </table>
+    </section>
+
+    <section class="card">
+      <h2>Panduan Deployment Lokal Multimodal: Ollama &amp; <code>llama-mtmd-cli</code></h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        Unduh kedua file GGUF (<code>nusadoc-v3-qwen3-vl-8b-Q4_K_M.gguf</code> + <code>mmproj-nusadoc-v3-qwen3-vl-8b-f16.gguf</code>) dan <code>Modelfile</code> dari <a href="https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf" target="_blank" rel="noopener">ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf</a>:
+      </p>
+      <pre id="ollama-usage" class="code-out"></pre>
     </section>
   </div>
 

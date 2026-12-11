@@ -8,6 +8,7 @@ dist/
 build/
 artifacts/
 artifacts_v2/
+artifacts_v3/
 out_*/
 *.tar.gz
 .env

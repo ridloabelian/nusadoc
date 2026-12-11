@@ -12,6 +12,16 @@ from .templates import (
     format_idr,
     sample_structured_record,
 )
+from .templates_v3 import (
+    V3_ALL_SPLITS,
+    V3_DOC_GENRES,
+    V3_NEW_3_GENRES,
+    V3_PROMPT_TEMPLATE,
+    V3_SHARED_9_GENRES,
+    V3_SPLIT_SPEC,
+    V3_VERSION,
+    sample_structured_record_v3,
+)
 
 __version__ = "2.0.0"
 
@@ -25,6 +35,20 @@ __all__ = [
     "sample_structured_record",
     "apply_scan_degradation",
     "generate_document_sample",
+    "V3_VERSION",
+    "V3_DOC_GENRES",
+    "V3_SHARED_9_GENRES",
+    "V3_NEW_3_GENRES",
+    "V3_SPLIT_SPEC",
+    "V3_ALL_SPLITS",
+    "V3_PROMPT_TEMPLATE",
+    "sample_structured_record_v3",
+    "apply_scan_degradation_v3",
+    "generate_document_sample_v3",
+    "parse_json_prediction_v3",
+    "score_prediction_v3",
+    "aggregate_scores_v3",
+    "summarize_suite_v3",
 ]
 
 
@@ -39,4 +63,20 @@ def __getattr__(name: str) -> Any:
 
         globals()[name] = generate_document_sample
         return generate_document_sample
+    if name == "apply_scan_degradation_v3":
+        from .degradations_v3 import apply_scan_degradation_v3
+
+        globals()[name] = apply_scan_degradation_v3
+        return apply_scan_degradation_v3
+    if name == "generate_document_sample_v3":
+        from .generator_v3 import generate_document_sample_v3
+
+        globals()[name] = generate_document_sample_v3
+        return generate_document_sample_v3
+    if name in ("parse_json_prediction_v3", "score_prediction_v3", "aggregate_scores_v3", "summarize_suite_v3"):
+        from . import evaluator_v3
+
+        val = getattr(evaluator_v3, name)
+        globals()[name] = val
+        return val
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
